@@ -38,6 +38,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ---------- Call / WhatsApp links (numbers come from config.js) ----------
+  const cfg = window.AR_CONFIG || {};
+  const callHref = "tel:" + String(cfg.CALL_NUMBER || "").replace(/[^\d+]/g, "");
+
+  const updateContactLinks = () => {
+    document.querySelectorAll("[data-call-link]").forEach((a) => {
+      a.href = callHref;
+    });
+    document.querySelectorAll("[data-wa-link]").forEach((a) => {
+      a.href = arWhatsAppUrl(arT("wa_general_msg"));
+    });
+  };
+  updateContactLinks();
+  document.addEventListener("ar:langchange", updateContactLinks);
+
+  // ---------- Contact form -> WhatsApp ----------
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const field = (name) => (contactForm.elements[name]?.value || "").trim();
+      const message = arT("wa_contact_msg", {
+        name: field("name"),
+        phone: field("phone"),
+        subject: field("subject"),
+        message: field("message"),
+      });
+      const url = arWhatsAppUrl(message);
+      const win = window.open(url, "_blank");
+      if (win) {
+        win.opener = null;
+      } else {
+        // Pop-up blocked: open WhatsApp in this tab instead.
+        window.location.href = url;
+      }
+    });
+  }
+
   new Swiper(".heroSwiper", {
     loop: true,
     autoplay: {

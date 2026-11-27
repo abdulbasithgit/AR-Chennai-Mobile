@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=2" />
   </head>
 
   <body>
@@ -460,20 +460,24 @@
             </div>
           </div>
           <div class="contact-form" data-aos="fade-left">
-            <form>
+            <form id="contactForm">
               <div class="form-group">
-                <input type="text" placeholder="Your Name" data-i18n-placeholder="form_name" required>
+                <input type="text" name="name" autocomplete="name" placeholder="Your Name" aria-label="Your Name" data-i18n-placeholder="form_name" data-i18n-aria-label="form_name" required>
               </div>
               <div class="form-group">
-                <input type="email" placeholder="Your Email" data-i18n-placeholder="form_email" required>
+                <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{10,15}" placeholder="Your Phone Number" aria-label="Your Phone Number" data-i18n-placeholder="form_phone" data-i18n-aria-label="form_phone" required>
               </div>
               <div class="form-group">
-                <input type="text" placeholder="Subject" data-i18n-placeholder="form_subject" required>
+                <input type="text" name="subject" placeholder="Subject" aria-label="Subject" data-i18n-placeholder="form_subject" data-i18n-aria-label="form_subject" required>
               </div>
               <div class="form-group">
-                <textarea placeholder="Your Message" rows="5" data-i18n-placeholder="form_message" required></textarea>
+                <textarea name="message" placeholder="Your Message" aria-label="Your Message" rows="5" data-i18n-placeholder="form_message" data-i18n-aria-label="form_message" required></textarea>
               </div>
-              <button type="submit" class="btn primary" data-i18n="form_send">Send Message</button>
+              <button type="submit" class="btn primary">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span data-i18n="form_send">Send on WhatsApp</span>
+              </button>
+              <p class="form-note" data-i18n="form_note">Your message opens in WhatsApp. Just tap send.</p>
             </form>
           </div>
         </div>
@@ -516,6 +520,27 @@
       </div>
     </footer>
 
+    <!-- ================= FLOATING CALL / WHATSAPP ================= -->
+    <div class="fab-stack">
+      <a href="#" class="fab fab-call" data-call-link aria-label="Call AR Chennai Mobiles" data-i18n-aria-label="fab_call_aria">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      </a>
+      <a href="#" class="fab fab-whatsapp" data-wa-link target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-i18n-aria-label="fab_wa_aria">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <nav class="mobile-cta-bar" aria-label="Quick contact" data-i18n-aria-label="quick_contact">
+      <a href="#" class="mobile-cta call" data-call-link>
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <span data-i18n="fab_call">Call</span>
+      </a>
+      <a href="#" class="mobile-cta whatsapp" data-wa-link target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span data-i18n="fab_whatsapp">WhatsApp</span>
+      </a>
+    </nav>
+
     <!-- Swiper -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
@@ -525,10 +550,13 @@
     <!-- Instagram embeds -->
     <script async src="https://www.instagram.com/embed.js"></script>
 
+    <!-- Site settings (WhatsApp / call numbers) -->
+    <script src="assets/js/config.js?v=2"></script>
+
     <!-- i18n -->
-    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/i18n.js?v=2"></script>
 
     <!-- JS -->
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=2"></script>
   </body>
 </html>

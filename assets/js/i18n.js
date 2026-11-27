@@ -1,8 +1,13 @@
 // Simple English / Tamil internationalization for AR Chennai Mobiles.
 // Text nodes carry a `data-i18n` key (textContent), `data-i18n-html` key
 // (innerHTML, for text with inline markup) or `data-i18n-placeholder` key
-// (input/textarea placeholders). The chosen language is stored in
-// localStorage so it persists across visits.
+// (input/textarea placeholders) or `data-i18n-aria-label` key (aria-label
+// on icon buttons). The chosen language is stored in localStorage so it
+// persists across visits.
+//
+// Text built by JavaScript (WhatsApp messages) uses arT(key, { name: value })
+// which fills {name} placeholders. Scripts can listen for the
+// "ar:langchange" event to update when the language changes.
 
 const AR_TRANSLATIONS = {
   en: {
@@ -96,10 +101,21 @@ const AR_TRANSLATIONS = {
     contact_addr_ta: "செக்காலை சாலை, காரைக்குடி - 630001, சிவகங்கை மாவட்டம்",
     contact_addr_en: "Sekkalai Road, Karaikudi - 630001, Sivaganga District",
     form_name: "Your Name",
-    form_email: "Your Email",
+    form_phone: "Your Phone Number",
     form_subject: "Subject",
     form_message: "Your Message",
-    form_send: "Send Message",
+    form_send: "Send on WhatsApp",
+    form_note: "Your message opens in WhatsApp. Just tap send.",
+
+    wa_contact_msg:
+      "Hi AR Chennai Mobiles,\n\nName: {name}\nPhone: {phone}\nSubject: {subject}\n\n{message}",
+    wa_general_msg: "Hi AR Chennai Mobiles, I have an enquiry.",
+
+    fab_call: "Call",
+    fab_whatsapp: "WhatsApp",
+    fab_call_aria: "Call AR Chennai Mobiles",
+    fab_wa_aria: "Chat with us on WhatsApp",
+    quick_contact: "Quick contact",
 
     footer_brand:
       "Your premium destination for the latest mobile technology and accessories.",
@@ -208,10 +224,21 @@ const AR_TRANSLATIONS = {
     contact_addr_ta: "செக்காலை சாலை, காரைக்குடி - 630001, சிவகங்கை மாவட்டம்",
     contact_addr_en: "செக்காலை சாலை, காரைக்குடி - 630001, சிவகங்கை மாவட்டம்",
     form_name: "உங்கள் பெயர்",
-    form_email: "உங்கள் மின்னஞ்சல்",
+    form_phone: "உங்கள் தொலைபேசி எண்",
     form_subject: "பொருள்",
     form_message: "உங்கள் செய்தி",
-    form_send: "செய்தி அனுப்பு",
+    form_send: "வாட்ஸ்அப்பில் அனுப்பு",
+    form_note: "உங்கள் செய்தி வாட்ஸ்அப்பில் திறக்கும். அனுப்பு என்பதைத் தட்டவும்.",
+
+    wa_contact_msg:
+      "வணக்கம் AR சென்னை மொபைல்ஸ்,\n\nபெயர்: {name}\nதொலைபேசி: {phone}\nபொருள்: {subject}\n\n{message}",
+    wa_general_msg: "வணக்கம் AR சென்னை மொபைல்ஸ், எனக்கு ஒரு விசாரணை உள்ளது.",
+
+    fab_call: "அழைக்க",
+    fab_whatsapp: "வாட்ஸ்அப்",
+    fab_call_aria: "AR சென்னை மொபைல்ஸை அழைக்கவும்",
+    fab_wa_aria: "வாட்ஸ்அப்பில் எங்களுடன் பேசுங்கள்",
+    quick_contact: "விரைவு தொடர்பு",
 
     footer_brand:
       "சமீபத்திய மொபைல் தொழில்நுட்பம் மற்றும் துணைக்கருவிகளுக்கான உங்கள் பிரீமியம் இடம்.",
@@ -250,6 +277,11 @@ function arApplyLanguage(lang) {
     if (value !== undefined) el.setAttribute("placeholder", value);
   });
 
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+    const value = dict[el.getAttribute("data-i18n-aria-label")];
+    if (value !== undefined) el.setAttribute("aria-label", value);
+  });
+
   document.documentElement.setAttribute("lang", lang);
 
   const label = document.querySelector(".lang-toggle-label");
@@ -260,6 +292,33 @@ function arApplyLanguage(lang) {
   } catch (e) {
     /* localStorage unavailable - ignore */
   }
+
+  document.dispatchEvent(new CustomEvent("ar:langchange", { detail: { lang } }));
+}
+
+// Current language ("en" or "ta").
+function arCurrentLang() {
+  return document.documentElement.getAttribute("lang") === "ta" ? "ta" : "en";
+}
+
+// Translate a key for text built in JavaScript. Fills {placeholders} from vars.
+function arT(key, vars) {
+  const dict = AR_TRANSLATIONS[arCurrentLang()] || AR_TRANSLATIONS.en;
+  let text = dict[key] !== undefined ? dict[key] : AR_TRANSLATIONS.en[key];
+  if (text === undefined) return key;
+  if (vars) {
+    text = text.replace(/\{(\w+)\}/g, (match, name) =>
+      vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : ""
+    );
+  }
+  return text;
+}
+
+// Build a wa.me link to the shop's WhatsApp with a pre-filled message.
+function arWhatsAppUrl(message) {
+  const cfg = window.AR_CONFIG || {};
+  const number = String(cfg.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  return "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
 }
 
 function arInitLanguage() {
