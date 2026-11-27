@@ -1,0 +1,84 @@
+{
+  "browser": "Google Chrome 156.0.8078.80, headless, isolated temporary profile",
+  "url": "http://127.0.0.1:8765/",
+  "viewports": [
+    "1440 × 900",
+    "768 × 1024",
+    "390 × 844"
+  ],
+  "screenshots": [
+    "docs/visual-qa/restored-desktop-1440x900.png",
+    "docs/visual-qa/restored-desktop-full.png",
+    "docs/visual-qa/restored-tablet-768x1024.png",
+    "docs/visual-qa/restored-mobile-390x844.png",
+    "docs/visual-qa/restored-mobile-full.png"
+  ],
+  "checks": [
+    {
+      "name": "desktop layout 1440x900 loads without overflow",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":1440,\"h\":900,\"overflow\":1440,\"menu\":\"none\",\"nav\":\"flex\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "desktop hero video does not autoplay",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":1440,\"h\":900,\"overflow\":1440,\"menu\":\"none\",\"nav\":\"flex\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "tablet layout 768x1024 loads without overflow",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":768,\"h\":1024,\"overflow\":768,\"menu\":\"none\",\"nav\":\"flex\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "tablet hero video does not autoplay",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":768,\"h\":1024,\"overflow\":768,\"menu\":\"none\",\"nav\":\"flex\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "mobile layout 390x844 loads without overflow",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":390,\"h\":844,\"overflow\":390,\"menu\":\"flex\",\"nav\":\"none\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "mobile hero video does not autoplay",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"w\":390,\"h\":844,\"overflow\":390,\"menu\":\"flex\",\"nav\":\"none\",\"video\":true,\"preload\":\"none\"}"
+    },
+    {
+      "name": "original video poster loads while MP4 stays unloaded",
+      "pass": true,
+      "detail": "{\"posterLoaded\":true,\"w\":478,\"h\":850,\"videoPaused\":true,\"sourceLoaded\":false,\"controls\":false,\"source\":\"http://127.0.0.1:8765/assets/images/Sample4.MP4\"}"
+    },
+    {
+      "name": "user-initiated MP4 playback works",
+      "pass": true,
+      "detail": "{\"paused\":false,\"currentTime\":1.14611,\"readyState\":4,\"videoWidth\":478,\"videoHeight\":850,\"muted\":true,\"button\":\"Pause showroom video\"}"
+    },
+    {
+      "name": "video play/pause control works",
+      "pass": true,
+      "detail": "{\"paused\":true,\"label\":\"Play showroom video\"}"
+    },
+    {
+      "name": "all restored showroom photos load",
+      "pass": true,
+      "detail": "[{\"loaded\":true,\"w\":1600,\"h\":1200,\"src\":\"Sample1.jpeg\"},{\"loaded\":true,\"w\":1600,\"h\":1200,\"src\":\"Sample2.jpeg\"},{\"loaded\":true,\"w\":1600,\"h\":1287,\"src\":\"Sample3.JPEG\"}]"
+    },
+    {
+      "name": "Instagram embeds process and profile link is present",
+      "pass": true,
+      "detail": "{\"script\":true,\"api\":true,\"iframes\":4,\"blockquotes\":0,\"fallbackLinks\":0,\"footerProfile\":\"https://www.instagram.com/chennaimobileskaraikudi/\",\"scrollWidth\":1440,\"view\":1440}"
+    },
+    {
+      "name": "no horizontal overflow after embed processing",
+      "pass": true,
+      "detail": "{\"width\":1440,\"scroll\":1440,\"iframes\":4}"
+    },
+    {
+      "name": "no browser console errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "consoleErrors": []
+}

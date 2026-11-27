@@ -1,0 +1,167 @@
+{
+  "browser": "Google Chrome 156.0.8078.80, headless, temporary isolated profile",
+  "localUrl": "http://127.0.0.1:8765/",
+  "viewports": [
+    "1440 × 900",
+    "768 × 1024",
+    "390 × 844"
+  ],
+  "screenshots": [
+    "docs/visual-qa/desktop-1440x900.png",
+    "docs/visual-qa/desktop-full-page.png",
+    "docs/visual-qa/tablet-768x1024.png",
+    "docs/visual-qa/mobile-390x844.png",
+    "docs/visual-qa/mobile-full-page.png"
+  ],
+  "checks": [
+    {
+      "name": "desktop: rendered at 1440x900",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"width\":1440,\"height\":900,\"scrollWidth\":1440,\"nav\":\"flex\",\"menu\":\"none\",\"lang\":\"en\"}"
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "pass": true,
+      "detail": "scroll=1440, viewport=1440"
+    },
+    {
+      "name": "desktop: expected navigation presentation",
+      "pass": true,
+      "detail": "{\"nav\":\"flex\",\"menu\":\"none\"}"
+    },
+    {
+      "name": "tablet: rendered at 768x1024",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"width\":768,\"height\":1024,\"scrollWidth\":768,\"nav\":\"flex\",\"menu\":\"none\",\"lang\":\"en\"}"
+    },
+    {
+      "name": "tablet: no horizontal overflow",
+      "pass": true,
+      "detail": "scroll=768, viewport=768"
+    },
+    {
+      "name": "tablet: expected navigation presentation",
+      "pass": true,
+      "detail": "{\"nav\":\"flex\",\"menu\":\"none\"}"
+    },
+    {
+      "name": "mobile: rendered at 390x844",
+      "pass": true,
+      "detail": "{\"ready\":\"complete\",\"width\":390,\"height\":844,\"scrollWidth\":390,\"nav\":\"none\",\"menu\":\"flex\",\"lang\":\"en\"}"
+    },
+    {
+      "name": "mobile: no horizontal overflow",
+      "pass": true,
+      "detail": "scroll=390, viewport=390"
+    },
+    {
+      "name": "mobile: expected navigation presentation",
+      "pass": true,
+      "detail": "{\"nav\":\"none\",\"menu\":\"flex\"}"
+    },
+    {
+      "name": "mobile menu opens with nav focus",
+      "pass": true,
+      "detail": "{\"expanded\":\"true\",\"display\":\"flex\",\"focus\":\"Brands\"}"
+    },
+    {
+      "name": "Escape closes mobile menu and restores focus",
+      "pass": true,
+      "detail": "{\"expanded\":\"false\",\"focus\":\"menu-toggle\"}"
+    },
+    {
+      "name": "language toggle updates translated copy and metadata",
+      "pass": true,
+      "detail": "{\"lang\":\"ta\",\"title\":\"AR Chennai Mobiles | காரைக்குடி மொபைல் கடை\",\"stored\":\"ta\",\"description\":\"காரைக்குடியில் உள்ள AR Chennai Mobiles. தயாரிப்பு, பிராண்டு மற்றும் கடைத் தகவல்கள் புதுப்பிக்கப்படுகின்றன.\"}"
+    },
+    {
+      "name": "Tamil preference persists after reload",
+      "pass": true,
+      "detail": "{\"lang\":\"ta\",\"stored\":\"ta\"}"
+    },
+    {
+      "name": "hero CTA navigates to its target",
+      "pass": true,
+      "detail": "{\"hash\":\"#mobiles\",\"href\":\"#mobiles\"}"
+    },
+    {
+      "name": "about CTA navigates to its target",
+      "pass": true,
+      "detail": "{\"hash\":\"#store\",\"href\":\"#store\"}"
+    },
+    {
+      "name": "footer CTA navigates to its target",
+      "pass": true,
+      "detail": "{\"hash\":\"#home\",\"href\":\"#home\"}"
+    },
+    {
+      "name": "all internal anchors and image alternatives valid",
+      "pass": true,
+      "detail": "{\"broken\":[],\"imagesHaveAlt\":true,\"forms\":0,\"tel\":0,\"mailto\":0,\"langs\":[\"Brands\",\"Mobiles\",\"About\",\"Store\"]}"
+    },
+    {
+      "name": "unverified phone and email actions remain unpublished",
+      "pass": true,
+      "detail": "{\"tel\":0,\"mailto\":0}"
+    },
+    {
+      "name": "no nonfunctional contact form",
+      "pass": true,
+      "detail": "forms=0"
+    },
+    {
+      "name": "keyboard tab reaches visible skip-link focus",
+      "pass": true,
+      "detail": "{\"active\":\"skip-link\",\"outline\":\"solid\",\"width\":\"3px\"}"
+    },
+    {
+      "name": "reduced-motion media preference respected",
+      "pass": true,
+      "detail": "{\"scroll\":\"auto\",\"transition\":\"1e-05s\"}"
+    },
+    {
+      "name": "sample text contrast ratios meet 4.5:1",
+      "pass": true,
+      "detail": "{\"mapComing\":4.755208128144831,\"body\":16.114931226567442,\"muted\":5.43687223691223,\"footer\":5.102946298377906}"
+    },
+    {
+      "name": "no browser JavaScript exceptions or console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "cache-disabled tablet caption is hidden with no overlap",
+      "pass": true,
+      "detail": "Chrome at 768x1024: computed display=none; no horizontal overflow."
+    },
+    {
+      "name": "cache-disabled mobile caption is hidden with no overlap",
+      "pass": true,
+      "detail": "Chrome at 390x844: computed display=none; refreshed screenshot visually inspected."
+    },
+    {
+      "name": "map helper text contrast after adjustment",
+      "pass": true,
+      "detail": "Computed text color #626066 on #e5e1d8 = 4.76:1 (WCAG AA normal text)."
+    }
+  ],
+  "accessibilityRoles": {
+    "RootWebArea": 1,
+    "none": 39,
+    "link": 7,
+    "banner": 1,
+    "main": 1,
+    "contentinfo": 1,
+    "StaticText": 38,
+    "button": 1,
+    "region": 6,
+    "paragraph": 14,
+    "generic": 4,
+    "InlineTextBox": 51,
+    "image": 3,
+    "heading": 7,
+    "LineBreak": 2
+  },
+  "lighthouse": "Unavailable: no Lighthouse executable or installed package; not run",
+  "consoleErrors": []
+}
