@@ -3,39 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ================= SEO =================
+         TODO (owner): confirm the business name below matches your Google
+         Business Profile EXACTLY (spelling, capitals, spaces). "AR Chennai Mobiles"
+         is used in the title, JSON-LD, image alt text and footer. -->
+    <title>AR Chennai Mobiles Karaikudi | iPhone, Samsung, Vivo, Oppo Mobile Showroom – Best Price</title>
     <meta
       name="description"
-      content="AR Chennai Mobiles is a premium mobile showroom experience with flagship devices, accessories, and exclusive offers."
+      content="AR Chennai Mobiles, Sekkalai Road, Karaikudi: iPhone, Samsung, Vivo, Oppo &amp; top brands at the best price. Easy EMI, exchange &amp; today’s price on WhatsApp."
     />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://archennaimobiles.in/" />
+    <meta name="theme-color" content="#0a1628" />
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Karaikudi" />
 
-    <title>AR Chennai Mobiles | Multi-Brand Mobile Showroom</title>
+    <!-- Google Search Console verification (see SEO-CHECKLIST.md, step 1).
+         Paste the code Google gives you and remove the comment marks: -->
+    <!-- <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE" /> -->
+
+    <!-- Language: English and Tamil share this one URL (Tamil is a JavaScript
+         toggle), so there is no hreflang. hreflang only works when each language
+         has its own URL, e.g. /ta/. Key Tamil keywords are in static HTML in
+         the footer so Google can still read them. See SEO-CHECKLIST.md. -->
+
+    <!-- Open Graph (WhatsApp, Facebook) + Twitter share preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AR Chennai Mobiles" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="ta_IN" />
+    <meta property="og:url" content="https://archennaimobiles.in/" />
+    <meta property="og:title" content="AR Chennai Mobiles Karaikudi | Multi-Brand Mobile Showroom" />
+    <meta
+      property="og:description"
+      content="iPhone, Samsung, Vivo, Oppo &amp; more at the best price on Sekkalai Road, Karaikudi. Easy EMI, exchange offers and today’s price on WhatsApp."
+    />
+    <meta property="og:image" content="https://archennaimobiles.in/assets/images/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AR Chennai Mobiles multi-brand mobile showroom, Sekkalai Road, Karaikudi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AR Chennai Mobiles Karaikudi | Multi-Brand Mobile Showroom" />
+    <meta
+      name="twitter:description"
+      content="iPhone, Samsung, Vivo, Oppo &amp; more at the best price in Karaikudi. Easy EMI, exchange offers and today’s price on WhatsApp."
+    />
+    <meta name="twitter:image" content="https://archennaimobiles.in/assets/images/og-share.jpg" />
+    <meta name="twitter:image:alt" content="AR Chennai Mobiles multi-brand mobile showroom, Sekkalai Road, Karaikudi" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/images/AR-premium-favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/images/logo-ar-chennai-mobiles.png" />
 
-    <!-- Google Font -->
+    <!-- Performance: connect early to font/CDN hosts, preload the hero image -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <link rel="preload" as="image" href="assets/images/hero-phone.svg" fetchpriority="high" />
+
+    <!-- Google Font + Font Awesome load without blocking the first paint -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
-
-    <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" />
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    </noscript>
 
-    <!-- Swiper -->
+    <!-- Swiper (loads without blocking; the few layout rules it needs before
+         it arrives are at the end of style.css, so nothing jumps) -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
 
-    <!-- AOS -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <!-- AOS (only used below the first screen, so it can load without blocking) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" /></noscript>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=2" />
+    <!-- ========= ASSET VERSION =========
+         Change this number after you edit any CSS or JS file, so visitors'
+         browsers download the new files instead of old cached ones.
+         It is used for style.css here and for the JS files at the end of <body>. -->
+    <script>
+      window.AR_ASSET_VERSION = "3";
+      document.write(
+        '<link rel="stylesheet" href="assets/css/style.css?v=' + window.AR_ASSET_VERSION + '" />'
+      );
+    </script>
+    <noscript><link rel="stylesheet" href="assets/css/style.css" /></noscript>
+
+    <!-- ================= STRUCTURED DATA (JSON-LD) =================
+         TODO (owner): add your shop's map coordinates. In Google Maps, long-press
+         the shop pin and copy the two numbers shown (latitude, longitude). Then add
+         this inside the MobilePhoneStore block below, after "hasMap":
+           "geo": { "@type": "GeoCoordinates", "latitude": 00.000000, "longitude": 00.000000 },
+         Also confirm "streetAddress" (add the door number if you have one). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobilePhoneStore",
+        "@id": "https://archennaimobiles.in/#store",
+        "name": "AR Chennai Mobiles",
+        "alternateName": "AR சென்னை மொபைல்ஸ்",
+        "description": "Multi-brand mobile phone showroom on Sekkalai Road, Karaikudi selling iPhone, Samsung, Vivo, Oppo, OnePlus, Redmi, Realme and more, with EMI and exchange offers.",
+        "url": "https://archennaimobiles.in/",
+        "logo": "https://archennaimobiles.in/assets/images/logo-ar-chennai-mobiles.png",
+        "image": [
+          "https://archennaimobiles.in/assets/images/og-share.jpg",
+          "https://archennaimobiles.in/assets/images/store-slide-1.jpg",
+          "https://archennaimobiles.in/assets/images/store-slide-2.jpg"
+        ],
+        "telephone": "+91 97916 77623",
+        "email": "archennaimobiles@gmail.com",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91 97916 77623",
+            "contactType": "sales",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Tamil"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91 94866 77623",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Tamil"]
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sekkalai Road",
+          "addressLocality": "Karaikudi",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "630001",
+          "addressCountry": "IN"
+        },
+        "hasMap": "https://maps.app.goo.gl/QzriTKe9jXKMoA1k6",
+        "openingHours": "Mo-Su 09:00-21:00",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "09:00",
+            "closes": "21:00"
+          }
+        ],
+        "priceRange": "₹₹",
+        "currenciesAccepted": "INR",
+        "foundingDate": "2003",
+        "areaServed": [
+          { "@type": "City", "name": "Karaikudi" },
+          { "@type": "AdministrativeArea", "name": "Sivaganga District" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/chennaimobileskaraikudi/",
+          "https://www.facebook.com/share/19EyjKRQPp/"
+        ]
+      }
+    </script>
+
+    <!-- FAQ structured data: keep in sync with the FAQ section text below. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is EMI available on mobile phones?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Easy EMI options are available on most smartphones. EMI plans change often, so message us on WhatsApp or visit the store for the current plans and eligibility." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you accept old phones in exchange?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can exchange your old phone towards a new one. The exchange value depends on the brand, age and condition, and is confirmed after inspection at the store." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are your phones genuine with warranty?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We sell only genuine, brand-new products from authorised sources, with the official manufacturer warranty." }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your store timings?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We are open every day, Monday to Sunday, from 9 AM to 9 PM." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is AR Chennai Mobiles located?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Our showroom is on Sekkalai Road, Karaikudi – 630001, Sivaganga District, Tamil Nadu. Get directions on Google Maps: https://maps.app.goo.gl/QzriTKe9jXKMoA1k6" }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
@@ -50,8 +227,8 @@
     <header id="header">
       <div class="container">
         <nav class="navbar" aria-label="Main navigation">
-          <a href="#" class="logo">
-            <img src="assets/images/logoImg.png" alt="AR Chennai Mobiles" class="logo-img" />
+          <a href="#home" class="logo">
+            <img src="assets/images/logo-ar-chennai-mobiles.png" alt="AR Chennai Mobiles Karaikudi logo" class="logo-img" width="420" height="280" />
           </a>
 
           <ul class="nav-menu">
@@ -64,19 +241,16 @@
           </ul>
 
           <div class="nav-icons">
-            <button
-              type="button"
-              class="lang-toggle"
-              aria-label="Switch language"
-            >
+            <button type="button" class="lang-toggle">
               <i class="fa-solid fa-globe" aria-hidden="true"></i>
               <span class="lang-toggle-label">தமிழ்</span>
+              <span class="sr-only" data-i18n="lang_switch_sr">Switch language</span>
             </button>
-            <a href="https://www.instagram.com/chennaimobileskaraikudi?igsh=YW9yb2w1Zmp0OHIw" target="_blank" aria-label="Instagram">
-              <i class="fa-brands fa-instagram"></i>
+            <a href="https://www.instagram.com/chennaimobileskaraikudi/" target="_blank" rel="noopener" aria-label="AR Chennai Mobiles on Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="https://www.facebook.com/share/19EyjKRQPp/" target="_blank" aria-label="Facebook">
-              <i class="fa-brands fa-facebook-f"></i>
+            <a href="https://www.facebook.com/share/19EyjKRQPp/" target="_blank" rel="noopener" aria-label="AR Chennai Mobiles on Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
           </div>
 
@@ -94,46 +268,56 @@
       </div>
     </header>
 
+    <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="subtitle" data-aos="fade-right" data-i18n="hero_subtitle">
+          <span class="subtitle hero-anim fade-right" data-i18n="hero_subtitle">
             Multi-Brand Mobile Showroom
           </span>
 
-          <h1 data-aos="fade-up" data-i18n-html="hero_title">
+          <h1 class="hero-anim fade-up" data-i18n-html="hero_title">
             Experience
             <span>Premium</span>
-            Mobile Technology
+            Mobile Technology in Karaikudi
           </h1>
 
-          <p data-aos="fade-up" data-aos-delay="200" data-i18n="hero_desc">
+          <p class="hero-anim fade-up delay-200" data-i18n="hero_desc">
             Discover new smartphones, leading brands, amazing offers, 
             special discounts with guarantee and original products. Best price 
             and after-sales service assured.
           </p>
 
-          <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+          <div class="hero-buttons hero-anim fade-up delay-400">
             <a href="#brands" class="btn primary" data-i18n="hero_shop">Shop Now</a>
             <a href="#contact" class="btn secondary" data-i18n="hero_contact">Contact Us</a>
           </div>
         </div>
 
-        <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
+        <div class="hero-image hero-anim zoom-in delay-300">
           <div class="phone-frame">
             <img
               src="assets/images/hero-phone.svg"
               class="floating-phone"
-              alt="Premium smartphone"
+              alt=""
+              width="300"
+              height="600"
+              fetchpriority="high"
             />
+            <!-- Video starts loading after the page loads (see script.js). -->
             <video
               id="heroVideo"
-              src="assets/images/Sample4.MP4"
+              data-src="assets/images/Sample4.MP4"
+              poster="assets/images/hero-video-poster.jpg"
+              preload="none"
               autoplay
               muted
               playsinline
+              width="478"
+              height="850"
               class="hero-video"
+              aria-label="Video tour of the AR Chennai Mobiles showroom in Karaikudi"
             ></video>
             <a href="#instagram" class="hero-reels-cta" id="heroReelsCta" aria-label="Watch our Instagram reels">
               <i class="fa-brands fa-instagram"></i>
@@ -143,16 +327,19 @@
         </div>
       </div>
 
-      <div class="swiper heroSwiper" data-aos="fade-up" data-aos-delay="500">
+      <div class="swiper heroSwiper hero-anim fade-up delay-500">
         <div class="swiper-wrapper">
           <div class="swiper-slide">
-            <img src="assets/images/Sample1.png" alt="Featured mobile deal" />
+            <img src="assets/images/store-slide-1.jpg" width="1100" height="825" loading="lazy" decoding="async"
+              alt="Smartphones, smartwatches and accessories on display inside AR Chennai Mobiles showroom, Karaikudi" />
           </div>
           <div class="swiper-slide">
-            <img src="assets/images/Sample2.png" alt="Latest smartphone release" />
+            <img src="assets/images/store-slide-2.jpg" width="1100" height="825" loading="lazy" decoding="async"
+              alt="Latest iPhone, Samsung and Vivo phones on the shelves at AR Chennai Mobiles, Sekkalai Road, Karaikudi" />
           </div>
           <div class="swiper-slide">
-            <img src="assets/images/Sample3.png" alt="Premium accessories collection" />
+            <img src="assets/images/store-slide-3.jpg" width="1100" height="825" loading="lazy" decoding="async"
+              alt="Brand awards from Oppo, OnePlus and others won by AR Chennai Mobiles, Karaikudi" />
           </div>
         </div>
 
@@ -179,8 +366,8 @@
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dahwms8PiGE/" data-instgrm-version="14"></blockquote>
         </div>
         <div class="insta-cta" data-aos="fade-up">
-          <a href="https://www.instagram.com/chennaimobileskaraikudi?igsh=YW9yb2w1Zmp0OHIw" target="_blank" rel="noopener" class="btn primary">
-            <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/chennaimobileskaraikudi/" target="_blank" rel="noopener" class="btn primary">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             <span data-i18n="insta_btn">Follow @chennaimobileskaraikudi</span>
           </a>
         </div>
@@ -338,6 +525,49 @@
       </div>
     </section>
 
+    <!-- ================= WHY BUY FROM US ================= -->
+    <section class="why" id="why" aria-labelledby="whyTitle">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="subtitle" data-i18n="why_subtitle">Why Choose Us</span>
+          <h2 id="whyTitle" data-i18n="why_title">Why Buy from AR Chennai Mobiles in Karaikudi</h2>
+          <p class="section-lead" data-i18n="why_p">Trusted since 2003. Visit our multi-brand showroom on Sekkalai Road, Karaikudi for genuine smartphones at the best price, with easy EMI and exchange offers.</p>
+        </div>
+        <ul class="why-grid">
+          <li class="why-card" data-aos="fade-up">
+            <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+            <h3 data-i18n="why1_title">100% Genuine Products</h3>
+            <p data-i18n="why1_desc">Brand-new phones from authorised sources with the official manufacturer warranty.</p>
+          </li>
+          <li class="why-card" data-aos="fade-up" data-aos-delay="50">
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <h3 data-i18n="why2_title">Best Price &amp; Offers</h3>
+            <p data-i18n="why2_desc">Message us on WhatsApp for today's best price before you visit.</p>
+          </li>
+          <li class="why-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+            <h3 data-i18n="why3_title">Easy EMI Options</h3>
+            <p data-i18n="why3_desc">Take home your new phone with easy monthly payments on most models.</p>
+          </li>
+          <li class="why-card" data-aos="fade-up" data-aos-delay="150">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+            <h3 data-i18n="why4_title">Exchange Your Old Phone</h3>
+            <p data-i18n="why4_desc">Get value for your old phone towards a new one, confirmed after inspection at the store.</p>
+          </li>
+          <li class="why-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+            <h3 data-i18n="why5_title">After-Sales Support</h3>
+            <p data-i18n="why5_desc">Friendly after-sales service and support from our Karaikudi team.</p>
+          </li>
+          <li class="why-card" data-aos="fade-up" data-aos-delay="250">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <h3 data-i18n="why6_title">All Top Brands, One Showroom</h3>
+            <p data-i18n="why6_desc">Apple, Samsung, Vivo, Oppo, OnePlus, Redmi, Realme and more under one roof.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= OUR VISION ================= -->
     <section class="vision" id="vision">
       <div class="container">
@@ -417,6 +647,39 @@
       </div>
     </section>
 
+    <!-- ================= FAQ =================
+         Keep this text in sync with the FAQPage JSON-LD in <head>. -->
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="subtitle" data-i18n="faq_subtitle">Have Questions?</span>
+          <h2 id="faqTitle" data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" data-aos="fade-up">
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">Is EMI available on mobile phones?</summary>
+            <p data-i18n="faq1_a">Yes. Easy EMI options are available on most smartphones. EMI plans change often, so message us on WhatsApp or visit the store for the current plans and eligibility.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">Do you accept old phones in exchange?</summary>
+            <p data-i18n="faq2_a">Yes. You can exchange your old phone towards a new one. The exchange value depends on the brand, age and condition, and is confirmed after inspection at the store.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">Are your phones genuine with warranty?</summary>
+            <p data-i18n="faq3_a">Yes. We sell only genuine, brand-new products from authorised sources, with the official manufacturer warranty.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">What are your store timings?</summary>
+            <p data-i18n="faq4_a">We are open every day, Monday to Sunday, from 9 AM to 9 PM.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq5_q">Where is AR Chennai Mobiles located?</summary>
+            <p data-i18n-html="faq5_a">Our showroom is on Sekkalai Road, Karaikudi – 630001, Sivaganga District, Tamil Nadu. <a href="https://maps.app.goo.gl/QzriTKe9jXKMoA1k6" target="_blank" rel="noopener">Get directions on Google Maps</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CONTACT US ================= -->
     <section class="contact" id="contact">
       <div class="container">
@@ -433,8 +696,8 @@
                 <i class="fa-solid fa-phone"></i>
                 <div>
                   <h4 data-i18n="contact_phone">Phone</h4>
-                  <p><a href="tel:+919791677623">9791677623</a></p>
-                  <p><a href="tel:+919486677623">9486677623</a></p>
+                  <p><a href="tel:+919791677623">+91 97916 77623</a></p>
+                  <p><a href="tel:+919486677623">+91 94866 77623</a></p>
                 </div>
               </div>
               <div class="contact-item">
@@ -454,10 +717,8 @@
               </div>
             </div>
             <div class="social-links">
-              <a href="https://www.facebook.com/share/19EyjKRQPp/"><i class="fa-brands fa-facebook-f"></i></a>
-              <a href="https://www.instagram.com/chennaimobileskaraikudi?igsh=YW9yb2w1Zmp0OHIw"><i class="fa-brands fa-instagram"></i></a>
-              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.facebook.com/share/19EyjKRQPp/" target="_blank" rel="noopener" aria-label="AR Chennai Mobiles on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+              <a href="https://www.instagram.com/chennaimobileskaraikudi/" target="_blank" rel="noopener" aria-label="AR Chennai Mobiles on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
             </div>
           </div>
           <div class="contact-form" data-aos="fade-left">
@@ -485,15 +746,24 @@
       </div>
     </section>
 
+    </main>
+
     <!-- ================= FOOTER ================= -->
     <footer class="footer">
       <div class="container">
         <div class="footer-content">
           <div class="footer-brand">
-            <a href="#" class="logo">
-              <img src="assets/images/logo-img.png" alt="AR Chennai Mobiles" class="logo-img" />
+            <a href="#home" class="logo">
+              <img src="assets/images/logo-ar-chennai-mobiles.png" alt="AR Chennai Mobiles Karaikudi logo" class="logo-img" width="420" height="280" loading="lazy" decoding="async" />
             </a>
             <p data-i18n="footer_brand">Your premium destination for the latest mobile technology and accessories.</p>
+            <!-- Always-Tamil text (not part of the language toggle) so Google
+                 can index Tamil search terms. -->
+            <p class="footer-ta" lang="ta">
+              காரைக்குடி மொபைல் ஷோரூம் – AR சென்னை மொபைல்ஸ், செக்காலை சாலை, காரைக்குடி.
+              ஐபோன், சாம்சங், விவோ, ஒப்போ, ஒன்பிளஸ், ரெட்மி மொபைல்கள் சிறந்த விலையில்,
+              EMI மற்றும் எக்ஸ்சேஞ்ச் வசதியுடன். இன்றைய மொபைல் விலைக்கு வாட்ஸ்அப் செய்யுங்கள்.
+            </p>
           </div>
           <div class="footer-links">
             <h4 data-i18n="footer_quicklinks">Quick Links</h4>
@@ -501,6 +771,7 @@
               <li><a href="#home" data-i18n="nav_home">Home</a></li>
               <li><a href="#story" data-i18n="nav_story">Our Story</a></li>
               <li><a href="#brands" data-i18n="footer_brands">Brands</a></li>
+              <li><a href="#faq" data-i18n="footer_faq">FAQ</a></li>
               <li><a href="#contact" data-i18n="footer_contact">Contact</a></li>
             </ul>
           </div>
@@ -542,22 +813,22 @@
       </a>
     </nav>
 
-    <!-- Swiper -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Swiper + AOS (deferred; they run in this order before the site JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
 
-    <!-- AOS -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <!-- Instagram's embed script is loaded by script.js when the reels
+         section scrolls near the screen. -->
 
-    <!-- Instagram embeds -->
-    <script async src="https://www.instagram.com/embed.js"></script>
-
-    <!-- Site settings (WhatsApp / call numbers) -->
-    <script src="assets/js/config.js?v=2"></script>
-
-    <!-- i18n -->
-    <script src="assets/js/i18n.js?v=2"></script>
-
-    <!-- JS -->
-    <script src="assets/js/script.js?v=2"></script>
+    <!-- Site JS, in this order: settings (config.js), Google Analytics
+         (analytics.js), translations (i18n.js), page behaviour (script.js).
+         All load with defer and the version number set in <head>. -->
+    <script>
+      ["config", "analytics", "i18n", "script"].forEach(function (name) {
+        document.write(
+          '<script src="assets/js/' + name + ".js?v=" + window.AR_ASSET_VERSION + '" defer><\/script>'
+        );
+      });
+    </script>
   </body>
 </html>

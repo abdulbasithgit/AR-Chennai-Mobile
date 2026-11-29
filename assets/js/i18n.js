@@ -5,9 +5,9 @@
 // on icon buttons). The chosen language is stored in localStorage so it
 // persists across visits.
 //
-// Text built by JavaScript (WhatsApp messages) uses arT(key, { name: value })
-// which fills {name} placeholders. Scripts can listen for the
-// "ar:langchange" event to update when the language changes.
+// Text built by JavaScript (price cards, WhatsApp messages) uses
+// arT(key, { name: value }) which fills {name} placeholders. Scripts can
+// listen for the "ar:langchange" event to re-render when language changes.
 
 const AR_TRANSLATIONS = {
   en: {
@@ -19,7 +19,7 @@ const AR_TRANSLATIONS = {
     nav_contact: "Contact Us",
 
     hero_subtitle: "Multi-Brand Mobile Showroom",
-    hero_title: "Experience <span>Premium</span> Mobile Technology",
+    hero_title: "Experience <span>Premium</span> Mobile Technology in Karaikudi",
     hero_desc:
       "Discover new smartphones, leading brands, amazing offers, special discounts with guarantee and original products. Best price and after-sales service assured.",
     hero_shop: "Shop Now",
@@ -65,6 +65,53 @@ const AR_TRANSLATIONS = {
     brand_infinix: "Big Battery & Budget-Friendly Phones",
     brand_motorola: "Clean Android & Reliable Devices",
 
+
+    wa_contact_msg:
+      "Hi AR Chennai Mobiles,\n\nName: {name}\nPhone: {phone}\nSubject: {subject}\n\n{message}",
+    wa_general_msg: "Hi AR Chennai Mobiles, I have an enquiry.",
+
+    fab_call: "Call",
+    fab_whatsapp: "WhatsApp",
+    fab_call_aria: "Call AR Chennai Mobiles",
+    fab_wa_aria: "Chat with us on WhatsApp",
+    quick_contact: "Quick contact",
+    lang_switch_sr: "Switch language",
+
+    why_subtitle: "Why Choose Us",
+    why_title: "Why Buy from AR Chennai Mobiles in Karaikudi",
+    why_p:
+      "Trusted since 2003. Visit our multi-brand showroom on Sekkalai Road, Karaikudi for genuine smartphones at the best price, with easy EMI and exchange offers.",
+    why1_title: "100% Genuine Products",
+    why1_desc: "Brand-new phones from authorised sources with the official manufacturer warranty.",
+    why2_title: "Best Price & Offers",
+    why2_desc: "Message us on WhatsApp for today's best price before you visit.",
+    why3_title: "Easy EMI Options",
+    why3_desc: "Take home your new phone with easy monthly payments on most models.",
+    why4_title: "Exchange Your Old Phone",
+    why4_desc:
+      "Get value for your old phone towards a new one, confirmed after inspection at the store.",
+    why5_title: "After-Sales Support",
+    why5_desc: "Friendly after-sales service and support from our Karaikudi team.",
+    why6_title: "All Top Brands, One Showroom",
+    why6_desc: "Apple, Samsung, Vivo, Oppo, OnePlus, Redmi, Realme and more under one roof.",
+
+    faq_subtitle: "Have Questions?",
+    faq_title: "Frequently Asked Questions",
+    faq1_q: "Is EMI available on mobile phones?",
+    faq1_a:
+      "Yes. Easy EMI options are available on most smartphones. EMI plans change often, so message us on WhatsApp or visit the store for the current plans and eligibility.",
+    faq2_q: "Do you accept old phones in exchange?",
+    faq2_a:
+      "Yes. You can exchange your old phone towards a new one. The exchange value depends on the brand, age and condition, and is confirmed after inspection at the store.",
+    faq3_q: "Are your phones genuine with warranty?",
+    faq3_a:
+      "Yes. We sell only genuine, brand-new products from authorised sources, with the official manufacturer warranty.",
+    faq4_q: "What are your store timings?",
+    faq4_a: "We are open every day, Monday to Sunday, from 9 AM to 9 PM.",
+    faq5_q: "Where is AR Chennai Mobiles located?",
+    faq5_a:
+      'Our showroom is on Sekkalai Road, Karaikudi – 630001, Sivaganga District, Tamil Nadu. <a href="https://maps.app.goo.gl/QzriTKe9jXKMoA1k6" target="_blank" rel="noopener">Get directions on Google Maps</a>.',
+
     vision_subtitle: "Looking Ahead",
     vision_title: "Our Vision",
     vision_h3: "Connecting People with Smarter Technology",
@@ -107,16 +154,6 @@ const AR_TRANSLATIONS = {
     form_send: "Send on WhatsApp",
     form_note: "Your message opens in WhatsApp. Just tap send.",
 
-    wa_contact_msg:
-      "Hi AR Chennai Mobiles,\n\nName: {name}\nPhone: {phone}\nSubject: {subject}\n\n{message}",
-    wa_general_msg: "Hi AR Chennai Mobiles, I have an enquiry.",
-
-    fab_call: "Call",
-    fab_whatsapp: "WhatsApp",
-    fab_call_aria: "Call AR Chennai Mobiles",
-    fab_wa_aria: "Chat with us on WhatsApp",
-    quick_contact: "Quick contact",
-
     footer_brand:
       "Your premium destination for the latest mobile technology and accessories.",
     footer_quicklinks: "Quick Links",
@@ -127,6 +164,7 @@ const AR_TRANSLATIONS = {
     footer_tradein: "Trade-In",
     footer_financing: "Financing",
     footer_support: "Support",
+    footer_faq: "FAQ",
     footer_rights: "All rights reserved.",
     footer_reg: "GST Registration No:",
 
@@ -142,7 +180,7 @@ const AR_TRANSLATIONS = {
     nav_contact: "தொடர்பு கொள்ள",
 
     hero_subtitle: "பல-பிராண்ட் மொபைல் ஷோரூம்",
-    hero_title: "<span>பிரீமியம்</span> மொபைல் தொழில்நுட்பத்தை அனுபவியுங்கள்",
+    hero_title: "காரைக்குடியில் <span>பிரீமியம்</span> மொபைல் தொழில்நுட்பத்தை அனுபவியுங்கள்",
     hero_desc:
       "புதிய ஸ்மார்ட்போன்கள், முன்னணி பிராண்டுகள், அற்புதமான சலுகைகள், உத்தரவாதத்துடன் சிறப்பு தள்ளுபடிகள் மற்றும் அசல் தயாரிப்புகளைக் கண்டறியுங்கள். சிறந்த விலை மற்றும் விற்பனைக்குப் பிந்தைய சேவை உறுதி.",
     hero_shop: "இப்போது வாங்குங்கள்",
@@ -188,6 +226,53 @@ const AR_TRANSLATIONS = {
     brand_infinix: "பெரிய பேட்டரி & பட்ஜெட் நட்பு போன்கள்",
     brand_motorola: "சுத்தமான ஆண்ட்ராய்டு & நம்பகமான சாதனங்கள்",
 
+
+    wa_contact_msg:
+      "வணக்கம் AR சென்னை மொபைல்ஸ்,\n\nபெயர்: {name}\nதொலைபேசி: {phone}\nபொருள்: {subject}\n\n{message}",
+    wa_general_msg: "வணக்கம் AR சென்னை மொபைல்ஸ், எனக்கு ஒரு விசாரணை உள்ளது.",
+
+    fab_call: "அழைக்க",
+    fab_whatsapp: "வாட்ஸ்அப்",
+    fab_call_aria: "AR சென்னை மொபைல்ஸை அழைக்கவும்",
+    fab_wa_aria: "வாட்ஸ்அப்பில் எங்களுடன் பேசுங்கள்",
+    quick_contact: "விரைவு தொடர்பு",
+    lang_switch_sr: "மொழியை மாற்று",
+
+    why_subtitle: "ஏன் எங்களைத் தேர்வு செய்ய வேண்டும்",
+    why_title: "காரைக்குடியில் AR சென்னை மொபைல்ஸில் ஏன் வாங்க வேண்டும்",
+    why_p:
+      "2003 முதல் நம்பிக்கைக்குரியவர்கள். அசல் ஸ்மார்ட்போன்களை சிறந்த விலையில், எளிய EMI மற்றும் எக்ஸ்சேஞ்ச் சலுகைகளுடன் வாங்க, காரைக்குடி செக்காலை சாலையில் உள்ள எங்கள் பல-பிராண்ட் ஷோரூமுக்கு வாருங்கள்.",
+    why1_title: "100% அசல் தயாரிப்புகள்",
+    why1_desc: "அதிகாரப்பூர்வ உற்பத்தியாளர் உத்தரவாதத்துடன், அங்கீகரிக்கப்பட்ட ஆதாரங்களிலிருந்து புத்தம் புதிய போன்கள்.",
+    why2_title: "சிறந்த விலை & சலுகைகள்",
+    why2_desc: "கடைக்கு வருவதற்கு முன் இன்றைய சிறந்த விலையை வாட்ஸ்அப்பில் கேளுங்கள்.",
+    why3_title: "எளிய EMI வசதி",
+    why3_desc: "பெரும்பாலான மாடல்களில் எளிய மாதத் தவணையில் உங்கள் புதிய போனை வீட்டுக்கு எடுத்துச் செல்லுங்கள்.",
+    why4_title: "பழைய போனை எக்ஸ்சேஞ்ச் செய்யுங்கள்",
+    why4_desc:
+      "உங்கள் பழைய போனின் மதிப்பை புதிய போனுக்குப் பயன்படுத்துங்கள்; கடையில் பரிசோதனைக்குப் பின் மதிப்பு உறுதி செய்யப்படும்.",
+    why5_title: "விற்பனைக்குப் பிந்தைய ஆதரவு",
+    why5_desc: "எங்கள் காரைக்குடி குழுவிடமிருந்து அன்பான விற்பனைக்குப் பிந்தைய சேவை மற்றும் ஆதரவு.",
+    why6_title: "அனைத்து முன்னணி பிராண்டுகளும் ஒரே ஷோரூமில்",
+    why6_desc: "ஆப்பிள், சாம்சங், விவோ, ஒப்போ, ஒன்பிளஸ், ரெட்மி, ரியல்மி மற்றும் பல ஒரே கூரையின் கீழ்.",
+
+    faq_subtitle: "கேள்விகள் உள்ளதா?",
+    faq_title: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+    faq1_q: "மொபைல் போன்களுக்கு EMI வசதி உள்ளதா?",
+    faq1_a:
+      "ஆம். பெரும்பாலான ஸ்மார்ட்போன்களுக்கு எளிய EMI வசதி உள்ளது. EMI திட்டங்கள் அடிக்கடி மாறும் என்பதால், தற்போதைய திட்டங்கள் மற்றும் தகுதி பற்றி அறிய வாட்ஸ்அப்பில் செய்தி அனுப்புங்கள் அல்லது கடைக்கு வாருங்கள்.",
+    faq2_q: "பழைய போன்களை எக்ஸ்சேஞ்ச் செய்வீர்களா?",
+    faq2_a:
+      "ஆம். உங்கள் பழைய போனை புதிய போனுக்கு எக்ஸ்சேஞ்ச் செய்யலாம். எக்ஸ்சேஞ்ச் மதிப்பு பிராண்ட், வயது மற்றும் நிலையைப் பொறுத்தது; கடையில் பரிசோதனைக்குப் பின் உறுதி செய்யப்படும்.",
+    faq3_q: "உங்கள் போன்கள் உத்தரவாதத்துடன் கூடிய அசல் போன்களா?",
+    faq3_a:
+      "ஆம். அதிகாரப்பூர்வ உற்பத்தியாளர் உத்தரவாதத்துடன், அங்கீகரிக்கப்பட்ட ஆதாரங்களிலிருந்து அசல், புத்தம் புதிய தயாரிப்புகளை மட்டுமே விற்கிறோம்.",
+    faq4_q: "உங்கள் கடை நேரம் என்ன?",
+    faq4_a: "நாங்கள் தினமும், திங்கள் முதல் ஞாயிறு வரை, காலை 9 மணி முதல் இரவு 9 மணி வரை திறந்திருக்கிறோம்.",
+    faq5_q: "AR சென்னை மொபைல்ஸ் எங்கே உள்ளது?",
+    faq5_a:
+      'எங்கள் ஷோரூம் செக்காலை சாலை, காரைக்குடி – 630001, சிவகங்கை மாவட்டம், தமிழ்நாடு என்ற முகவரியில் உள்ளது. <a href="https://maps.app.goo.gl/QzriTKe9jXKMoA1k6" target="_blank" rel="noopener">கூகுள் மேப்ஸில் வழி பார்க்க</a>.',
+
     vision_subtitle: "எதிர்காலம் நோக்கி",
     vision_title: "எங்கள் நோக்கம்",
     vision_h3: "மக்களை புத்திசாலித்தனமான தொழில்நுட்பத்துடன் இணைத்தல்",
@@ -230,16 +315,6 @@ const AR_TRANSLATIONS = {
     form_send: "வாட்ஸ்அப்பில் அனுப்பு",
     form_note: "உங்கள் செய்தி வாட்ஸ்அப்பில் திறக்கும். அனுப்பு என்பதைத் தட்டவும்.",
 
-    wa_contact_msg:
-      "வணக்கம் AR சென்னை மொபைல்ஸ்,\n\nபெயர்: {name}\nதொலைபேசி: {phone}\nபொருள்: {subject}\n\n{message}",
-    wa_general_msg: "வணக்கம் AR சென்னை மொபைல்ஸ், எனக்கு ஒரு விசாரணை உள்ளது.",
-
-    fab_call: "அழைக்க",
-    fab_whatsapp: "வாட்ஸ்அப்",
-    fab_call_aria: "AR சென்னை மொபைல்ஸை அழைக்கவும்",
-    fab_wa_aria: "வாட்ஸ்அப்பில் எங்களுடன் பேசுங்கள்",
-    quick_contact: "விரைவு தொடர்பு",
-
     footer_brand:
       "சமீபத்திய மொபைல் தொழில்நுட்பம் மற்றும் துணைக்கருவிகளுக்கான உங்கள் பிரீமியம் இடம்.",
     footer_quicklinks: "விரைவு இணைப்புகள்",
@@ -250,6 +325,7 @@ const AR_TRANSLATIONS = {
     footer_tradein: "பரிமாற்றம்",
     footer_financing: "நிதியுதவி",
     footer_support: "ஆதரவு",
+    footer_faq: "கேள்விகள்",
     footer_rights: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
     footer_reg: "ஜிஎஸ்டி பதிவு எண்:",
 

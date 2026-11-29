@@ -38,6 +38,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Start downloading the hero video only after the page has loaded, so it
+  // doesn't slow down the first view. The poster image shows until then.
+  if (heroVideo && heroVideo.dataset.src) {
+    const startVideo = () => {
+      heroVideo.src = heroVideo.dataset.src;
+      const playing = heroVideo.play();
+      if (playing && playing.catch) playing.catch(() => {});
+    };
+    if (document.readyState === "complete") startVideo();
+    else window.addEventListener("load", startVideo, { once: true });
+  }
+
+  // Load Instagram's embed script only when the reels section is near the
+  // screen. This keeps Instagram's large files (and cookies) off the first load.
+  const instaGrid = document.querySelector(".insta-grid");
+  if (instaGrid) {
+    const titleFrames = () => {
+      instaGrid.querySelectorAll("iframe:not([title])").forEach((frame) => {
+        frame.setAttribute("title", "Instagram reel from AR Chennai Mobiles, Karaikudi");
+      });
+    };
+    new MutationObserver(titleFrames).observe(instaGrid, { childList: true, subtree: true });
+
+    const loadInstagram = () => {
+      if (document.querySelector('script[src*="instagram.com/embed.js"]')) return;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.instagram.com/embed.js";
+      document.body.appendChild(s);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            loadInstagram();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      io.observe(instaGrid);
+    } else {
+      loadInstagram();
+    }
+  }
+
   // ---------- Call / WhatsApp links (numbers come from config.js) ----------
   const cfg = window.AR_CONFIG || {};
   const callHref = "tel:" + String(cfg.CALL_NUMBER || "").replace(/[^\d+]/g, "");
@@ -66,6 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
         message: field("message"),
       });
       const url = arWhatsAppUrl(message);
+      // Only the fact that the form was sent - never the visitor's details.
+      if (typeof window.arTrack === "function") window.arTrack("contact_submit", {});
       const win = window.open(url, "_blank");
       if (win) {
         win.opener = null;

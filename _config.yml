@@ -1,0 +1,5 @@
+# GitHub Pages settings. The site itself is plain HTML; this file only keeps
+# the internal guides out of the published website.
+exclude:
+  - README-OWNER.md
+  - SEO-CHECKLIST.md
