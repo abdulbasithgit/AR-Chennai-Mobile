@@ -34,11 +34,11 @@ const AR_TRANSLATIONS = {
     story_subtitle: "Our Journey",
     story_title: "Our Story",
     story_p1:
-      "Chennai Mobiles, founded in 2003 by the dynamic and visionary Managing Director, Mr. Mohamed Azik, has been a formidable player in the mobile retail industry for two decades. Based in Ramanathapuram, Tamil Nadu, our journey has been marked by innovation, expansion, and a relentless commitment to customer satisfaction. Here, we present the story of Chennai Mobiles in a thousand words, highlighting our vision, mission, year-wise achievements, and a reflection on our journey.",
+      "AR Chennai Mobiles was founded in 2003 in Ramanathapuram, Tamil Nadu, by the dynamic and visionary Managing Director, Mr. Mohamed Azik. Ramanathapuram is still our main branch, and our showroom on Sekkalai Road brings the same trusted service to customers in Karaikudi. For more than two decades, our journey has been marked by innovation, growth and a relentless commitment to customer satisfaction.",
     story_p2:
       "We believe that everyone deserves access to the latest mobile technology. That's why we've partnered with the world's leading brands to bring you flagship devices, premium accessories, and exclusive offers.",
     story_p3:
-      "Today, with multiple locations across the country and a growing online presence, we continue to innovate and expand our services to meet the evolving needs of our customers.",
+      "Today, from our main branch in Ramanathapuram and our showroom in Karaikudi, and with a growing online presence, we continue to innovate and expand our services to meet the evolving needs of our customers.",
     stat_years: "Years Experience",
     stat_customers: "Happy Customers",
     stat_brands: "Brand Partners",
@@ -129,9 +129,9 @@ const AR_TRANSLATIONS = {
 
     store_subtitle: "Find Us",
     store_title: "Store Locator",
-    store_h3: "Visit Our Showrooms",
+    store_h3: "Visit Our Karaikudi Showroom",
     store_p:
-      "Experience our premium devices in person at any of our conveniently located stores.",
+      "See and try the latest phones in person at our showroom on Sekkalai Road, Karaikudi.",
     store_branch: "Karaikudi Branch",
     store_addr_ta: "செக்காலை சாலை, காரைக்குடி - 630001",
     store_addr_en: "Sekkalai Road, Karaikudi - 630001",
@@ -195,11 +195,11 @@ const AR_TRANSLATIONS = {
     story_subtitle: "எங்கள் பயணம்",
     story_title: "எங்கள் கதை",
     story_p1:
-      "சென்னை மொபைல்ஸ், 2003 ஆம் ஆண்டு ஆற்றல்மிக்க மற்றும் தொலைநோக்குப் பார்வை கொண்ட நிர்வாக இயக்குநர் திரு. முகமது அசிக் அவர்களால் நிறுவப்பட்டது. இரண்டு தசாப்தங்களாக மொபைல் சில்லறை விற்பனைத் துறையில் வலிமையான இடத்தை வகித்து வருகிறது. தமிழ்நாட்டின் ராமநாதபுரத்தை மையமாகக் கொண்டு, எங்கள் பயணம் புத்தாக்கம், விரிவாக்கம் மற்றும் வாடிக்கையாளர் திருப்திக்கான விடாமுயற்சியான அர்ப்பணிப்பால் சிறப்புற்றுள்ளது. இங்கே, சென்னை மொபைல்ஸின் கதையை ஆயிரம் வார்த்தைகளில், எங்கள் நோக்கம், பணி, ஆண்டு வாரியான சாதனைகள் மற்றும் எங்கள் பயணம் குறித்த ஒரு பார்வையுடன் வழங்குகிறோம்.",
+      "AR சென்னை மொபைல்ஸ், 2003 ஆம் ஆண்டு தமிழ்நாட்டின் ராமநாதபுரத்தில், ஆற்றல்மிக்க மற்றும் தொலைநோக்குப் பார்வை கொண்ட நிர்வாக இயக்குநர் திரு. முகமது அசிக் அவர்களால் நிறுவப்பட்டது. ராமநாதபுரம் இன்றும் எங்கள் முதன்மைக் கிளையாக உள்ளது; செக்காலை சாலையில் உள்ள எங்கள் ஷோரூம் அதே நம்பகமான சேவையை காரைக்குடி வாடிக்கையாளர்களுக்கு வழங்குகிறது. இரண்டு தசாப்தங்களுக்கும் மேலாக, எங்கள் பயணம் புத்தாக்கம், வளர்ச்சி மற்றும் வாடிக்கையாளர் திருப்திக்கான விடாமுயற்சியான அர்ப்பணிப்பால் சிறப்புற்றுள்ளது.",
     story_p2:
       "சமீபத்திய மொபைல் தொழில்நுட்பத்தை அணுகும் உரிமை அனைவருக்கும் உண்டு என நாங்கள் நம்புகிறோம். அதனால்தான், முதன்மையான சாதனங்கள், பிரீமியம் துணைக்கருவிகள் மற்றும் பிரத்யேக சலுகைகளை உங்களுக்கு வழங்க உலகின் முன்னணி பிராண்டுகளுடன் கூட்டு சேர்ந்துள்ளோம்.",
     story_p3:
-      "இன்று, நாடு முழுவதும் பல இடங்களிலும், வளர்ந்து வரும் ஆன்லைன் இருப்புடனும், எங்கள் வாடிக்கையாளர்களின் மாறிவரும் தேவைகளைப் பூர்த்தி செய்ய தொடர்ந்து புத்தாக்கம் செய்து சேவைகளை விரிவுபடுத்தி வருகிறோம்.",
+      "இன்று, ராமநாதபுரத்தில் உள்ள எங்கள் முதன்மைக் கிளையிலிருந்தும் காரைக்குடி ஷோரூமிலிருந்தும், வளர்ந்து வரும் ஆன்லைன் இருப்புடனும், எங்கள் வாடிக்கையாளர்களின் மாறிவரும் தேவைகளைப் பூர்த்தி செய்ய தொடர்ந்து புத்தாக்கம் செய்து சேவைகளை விரிவுபடுத்தி வருகிறோம்.",
     stat_years: "ஆண்டுகள் அனுபவம்",
     stat_customers: "மகிழ்ச்சியான வாடிக்கையாளர்கள்",
     stat_brands: "பிராண்ட் கூட்டாளர்கள்",
@@ -290,9 +290,9 @@ const AR_TRANSLATIONS = {
 
     store_subtitle: "எங்களைக் கண்டறியுங்கள்",
     store_title: "கடை இருப்பிடம்",
-    store_h3: "எங்கள் ஷோரூம்களைப் பார்வையிடுங்கள்",
+    store_h3: "எங்கள் காரைக்குடி ஷோரூமைப் பார்வையிடுங்கள்",
     store_p:
-      "வசதியாக அமைந்துள்ள எங்கள் கடைகள் எதிலும் எங்கள் பிரீமியம் சாதனங்களை நேரில் அனுபவியுங்கள்.",
+      "செக்காலை சாலை, காரைக்குடியில் உள்ள எங்கள் ஷோரூமில் சமீபத்திய மொபைல்களை நேரில் பார்த்து அனுபவியுங்கள்.",
     store_branch: "காரைக்குடி கிளை",
     store_addr_ta: "செக்காலை சாலை, காரைக்குடி - 630001",
     store_addr_en: "செக்காலை சாலை, காரைக்குடி - 630001",
