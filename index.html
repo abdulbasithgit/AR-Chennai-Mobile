@@ -8,7 +8,7 @@
          TODO (owner): confirm the business name below matches your Google
          Business Profile EXACTLY (spelling, capitals, spaces). "AR Chennai Mobiles"
          is used in the title, JSON-LD, image alt text and footer. -->
-    <title>AR Chennai Mobiles Karaikudi | iPhone, Samsung, Vivo, Oppo Mobile Showroom – Best Price</title>
+    <title>AR Chennai Mobiles Karaikudi | iPhone, Samsung, Vivo, Oppo Showroom</title>
     <meta
       name="description"
       content="AR Chennai Mobiles, Sekkalai Road, Karaikudi: iPhone, Samsung, Vivo, Oppo &amp; top brands at the best price. Easy EMI, exchange &amp; today’s price on WhatsApp."
@@ -179,6 +179,20 @@
       }
     </script>
 
+    <!-- WebSite: tells Google the site name to show in search results. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://archennaimobiles.in/#website",
+        "name": "AR Chennai Mobiles",
+        "alternateName": ["AR Chennai Mobiles Karaikudi", "AR சென்னை மொபைல்ஸ்"],
+        "url": "https://archennaimobiles.in/",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://archennaimobiles.in/#store" }
+      }
+    </script>
+
     <!-- FAQ structured data: keep in sync with the FAQ section text below. -->
     <script type="application/ld+json">
       {
@@ -320,7 +334,7 @@
               aria-label="Video tour of the AR Chennai Mobiles showroom in Karaikudi"
             ></video>
             <a href="#instagram" class="hero-reels-cta" id="heroReelsCta" aria-label="Watch our Instagram reels">
-              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               <span data-i18n="hero_reels">Watch our reels</span>
             </a>
           </div>
@@ -403,17 +417,17 @@
           </div>
           <div class="story-image" data-aos="fade-left">
             <div class="story-card">
-              <i class="fa-solid fa-rocket"></i>
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
               <h3 data-i18n="story_card1_title">Innovation First</h3>
               <p data-i18n="story_card1_desc">Always bringing the latest technology to our customers</p>
             </div>
             <div class="story-card">
-              <i class="fa-solid fa-heart"></i>
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
               <h3 data-i18n="story_card2_title">Customer Love</h3>
               <p data-i18n="story_card2_desc">Dedicated to providing exceptional service</p>
             </div>
             <div class="story-card">
-              <i class="fa-solid fa-trophy"></i>
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
               <h3 data-i18n="story_card3_title">Quality Assured</h3>
               <p data-i18n="story_card3_desc">Only genuine products from authorized sources</p>
             </div>
@@ -582,26 +596,26 @@
             <p data-i18n="vision_p2">Our vision is driven by four guiding principles:</p>
             <ul class="vision-list">
               <li>
-                <i class="fa-solid fa-check-circle"></i>
+                <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
                 <span data-i18n-html="vision_li1"><strong>Customer First:</strong> Every decision we make begins with understanding our customers' needs and delivering an experience they can trust.</span>
               </li>
               <li>
-                <i class="fa-solid fa-check-circle"></i>
+                <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
                 <span data-i18n-html="vision_li2"><strong>Quality & Authenticity:</strong> We are committed to offering genuine products from leading brands, backed by dependable service and support.</span>
               </li>
               <li>
-                <i class="fa-solid fa-check-circle"></i>
+                <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
                 <span data-i18n-html="vision_li3"><strong>Innovation:</strong> We continuously expand our range with the latest technology and smart solutions to keep customers connected to what's next.</span>
               </li>
               <li>
-                <i class="fa-solid fa-check-circle"></i>
+                <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
                 <span data-i18n-html="vision_li4"><strong>Value for Everyone:</strong> We believe great technology should be accessible, providing competitive pricing and excellent service without compromising on quality.</span>
               </li>
             </ul>
           </div>
           <div class="vision-image" data-aos="fade-left">
             <div class="vision-circle">
-              <i class="fa-solid fa-lightbulb"></i>
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
             </div>
           </div>
         </div>
@@ -621,7 +635,7 @@
             <p data-i18n="store_p">Experience our premium devices in person at any of our conveniently located stores.</p>
             <div class="store-list">
               <div class="store-item">
-                <i class="fa-solid fa-store"></i>
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
                 <div>
                   <h4 data-i18n="store_branch">Karaikudi Branch</h4>
                   <p data-i18n="store_addr_ta">செக்காலை சாலை, காரைக்குடி - 630001</p>
@@ -656,11 +670,11 @@
           <h2 id="faqTitle" data-i18n="faq_title">Frequently Asked Questions</h2>
         </div>
         <div class="faq-list" data-aos="fade-up">
-          <details class="faq-item">
+          <details class="faq-item" id="faq-emi">
             <summary data-i18n="faq1_q">Is EMI available on mobile phones?</summary>
             <p data-i18n="faq1_a">Yes. Easy EMI options are available on most smartphones. EMI plans change often, so message us on WhatsApp or visit the store for the current plans and eligibility.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" id="faq-exchange">
             <summary data-i18n="faq2_q">Do you accept old phones in exchange?</summary>
             <p data-i18n="faq2_a">Yes. You can exchange your old phone towards a new one. The exchange value depends on the brand, age and condition, and is confirmed after inspection at the store.</p>
           </details>
@@ -693,7 +707,7 @@
             <p data-i18n="contact_p">Have questions? Need support? Reach out to our team and we'll get back to you within 24 hours.</p>
             <div class="contact-details">
               <div class="contact-item">
-                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
                 <div>
                   <h4 data-i18n="contact_phone">Phone</h4>
                   <p><a href="tel:+919791677623">+91 97916 77623</a></p>
@@ -701,14 +715,14 @@
                 </div>
               </div>
               <div class="contact-item">
-                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 <div>
                   <h4 data-i18n="contact_email">Email</h4>
-                  <p>archennaimobiles@gmail.com</p>
+                  <p><a href="mailto:archennaimobiles@gmail.com">archennaimobiles@gmail.com</a></p>
                 </div>
               </div>
               <div class="contact-item">
-                <i class="fa-solid fa-location-dot"></i>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                 <div>
                   <h4 data-i18n="contact_address">Address</h4>
                   <p data-i18n="contact_addr_ta">செக்காலை சாலை, காரைக்குடி - 630001, சிவகங்கை மாவட்டம்</p>
@@ -778,10 +792,10 @@
           <div class="footer-links">
             <h4 data-i18n="footer_services">Services</h4>
             <ul>
-              <li><a href="#" data-i18n="footer_repair">Device Repair</a></li>
-              <li><a href="#" data-i18n="footer_tradein">Trade-In</a></li>
-              <li><a href="#" data-i18n="footer_financing">Financing</a></li>
-              <li><a href="#" data-i18n="footer_support">Support</a></li>
+              <li><a href="#contact" data-i18n="footer_repair">Device Repair</a></li>
+              <li><a href="#faq-exchange" data-i18n="footer_tradein">Trade-In</a></li>
+              <li><a href="#faq-emi" data-i18n="footer_financing">Financing</a></li>
+              <li><a href="#contact" data-i18n="footer_support">Support</a></li>
             </ul>
           </div>
         </div>
@@ -794,20 +808,20 @@
 
     <!-- ================= FLOATING CALL / WHATSAPP ================= -->
     <div class="fab-stack">
-      <a href="#" class="fab fab-call" data-call-link aria-label="Call AR Chennai Mobiles" data-i18n-aria-label="fab_call_aria">
+      <a href="tel:+919791677623" class="fab fab-call" data-call-link aria-label="Call AR Chennai Mobiles" data-i18n-aria-label="fab_call_aria">
         <i class="fa-solid fa-phone" aria-hidden="true"></i>
       </a>
-      <a href="#" class="fab fab-whatsapp" data-wa-link target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-i18n-aria-label="fab_wa_aria">
+      <a href="https://wa.me/919791677623" class="fab fab-whatsapp" data-wa-link target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-i18n-aria-label="fab_wa_aria">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
       </a>
     </div>
 
     <nav class="mobile-cta-bar" aria-label="Quick contact" data-i18n-aria-label="quick_contact">
-      <a href="#" class="mobile-cta call" data-call-link>
+      <a href="tel:+919791677623" class="mobile-cta call" data-call-link>
         <i class="fa-solid fa-phone" aria-hidden="true"></i>
         <span data-i18n="fab_call">Call</span>
       </a>
-      <a href="#" class="mobile-cta whatsapp" data-wa-link target="_blank" rel="noopener">
+      <a href="https://wa.me/919791677623" class="mobile-cta whatsapp" data-wa-link target="_blank" rel="noopener">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         <span data-i18n="fab_whatsapp">WhatsApp</span>
       </a>

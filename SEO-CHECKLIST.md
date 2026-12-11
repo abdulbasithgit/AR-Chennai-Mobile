@@ -29,6 +29,30 @@ The website code is ready for Google. These are the **manual steps** only you ca
       clean photo looks more professional. Replace `store-slide-1.jpg` / `store-slide-2.jpg`
       (1100 × 825 px, under 250 KB each).
 - [ ] After any CSS/JS edit, bump `AR_ASSET_VERSION` in `index.html`.
+- [ ] **Our Story / Store Locator wording.** Please check these against the facts, because
+      Google compares the website with your Business Profile:
+      - "Based in **Ramanathapuram**" while the shop, map and address are in **Karaikudi**.
+        If Ramanathapuram is the head office, say so ("started in Ramanathapuram, now in Karaikudi").
+      - "multiple locations across the country" and "Visit Our Showrooms / any of our stores"
+        but only the Karaikudi branch is listed. List the other branches, or make it singular.
+      - "Chennai Mobiles" vs "AR Chennai Mobiles": use one name.
+      - "we present the story … in a thousand words" (left over from a draft; can be removed).
+      - "1M+ Happy Customers" and "25+ Brand Partners": keep only if you can stand behind them.
+      - `"foundingDate": "2003"` in the JSON-LD: correct only if 2003 is the founding year of this business.
+- [ ] **Footer "Device Repair" link.** It now goes to the Contact section. If you do not repair
+      phones, remove that line (in `index.html` and `footer_repair` in `i18n.js`).
+
+---
+
+## 0b. Hosting: HTTPS and www (10 minutes, needs GitHub + domain login)
+
+Checked on the live site on 11 Dec 2026:
+
+| Address | Result | Fix |
+|---|---|---|
+| `http://archennaimobiles.in/` | Opens without moving to https | GitHub repo → **Settings → Pages** → tick **Enforce HTTPS** |
+| `https://www.archennaimobiles.in/` | Fails (no certificate for www) | At your domain provider, change the **www** CNAME record to point to **`abdulbasithgit.github.io`** (not to `archennaimobiles.in`). GitHub then issues the certificate and redirects www to the main address. |
+| `/robots.txt`, `/sitemap.xml` | 404 on the live site | They exist in the code; they go live when this branch is merged into `main`. |
 
 ---
 
