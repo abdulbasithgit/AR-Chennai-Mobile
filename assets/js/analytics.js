@@ -42,6 +42,10 @@
     if (a.closest(".fab-stack")) return "floating_button";
     if (a.closest(".mobile-cta-bar")) return "mobile_bar";
     if (a.closest(".prices")) return "price_board";
+    if (a.closest(".hero")) return "hero";
+    if (a.closest(".services")) return "services";
+    if (a.closest(".brands")) return "brands";
+    if (a.closest(".store-locator")) return "store_locator";
     if (a.closest(".contact")) return "contact_section";
     if (a.closest(".faq")) return "faq";
     if (a.closest("footer")) return "footer";

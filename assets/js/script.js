@@ -21,12 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
+    const closeMenu = () => {
+      navMenu.classList.remove("active");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    };
+
     document.querySelectorAll(".nav-menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Escape closes the mobile menu and returns focus to the menu button.
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Escape" && navMenu.classList.contains("active")) {
+        closeMenu();
+        menuToggle.focus();
+      }
     });
   }
 
@@ -92,8 +102,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-call-link]").forEach((a) => {
       a.href = callHref;
     });
+    // Each WhatsApp link can choose its message (data-wa-msg) and fill in a
+    // brand name (data-brand); the default is the general enquiry message.
     document.querySelectorAll("[data-wa-link]").forEach((a) => {
-      a.href = arWhatsAppUrl(arT("wa_general_msg"));
+      const msgKey = a.dataset.waMsg || "wa_general_msg";
+      a.href = arWhatsAppUrl(arT(msgKey, { brand: a.dataset.brand || "" }));
     });
   };
   updateContactLinks();
