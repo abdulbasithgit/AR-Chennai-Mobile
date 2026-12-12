@@ -1,0 +1,50 @@
+# Builds the React + Astryx site (prerendered static HTML) and publishes dist/
+# to GitHub Pages.
+#
+# NOT ACTIVE YET. GitHub Pages currently serves the old site straight from the
+# root of the `main` branch. This workflow only publishes once the repository's
+# Settings -> Pages -> "Build and deployment" -> Source is switched from
+# "Deploy from a branch" to "GitHub Actions" (a manual step at cutover).
+# Until then a run on main would fail at the deploy step and change nothing.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # --ignore-scripts: the Astryx postinstall only prints a setup reminder.
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx astryx doctor --built dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

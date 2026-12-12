@@ -1,0 +1,27 @@
+{
+  "name": "ar-chennai-mobiles-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AR Chennai Mobiles website (React 19 + Astryx, prerendered to static HTML for GitHub Pages)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --outDir dist",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.23",
+    "@astryxdesign/theme-neutral": "^0.7.23",
+    "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.40.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.23",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}

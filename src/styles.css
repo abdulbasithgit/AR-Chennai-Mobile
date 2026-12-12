@@ -1,0 +1,245 @@
+/* Page-level styles the Astryx components don't cover: content width,
+   media (images, video, map), brand marks and the mobile action bar.
+   Colours, spacing and radii come from the theme tokens only. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--size-element-lg) + var(--spacing-8));
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Tamil text: use the Tamil font first so the glyphs match. */
+:lang(ta) {
+  font-family: 'Noto Sans Tamil', 'Tamil Sangam MN', var(--font-family-body);
+}
+
+/* ---------- Page width + section rhythm */
+.page > *,
+.hero {
+  inline-size: 100%;
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+.page-section,
+.hero,
+.site-footer {
+  padding-block: var(--spacing-12);
+  padding-inline: var(--spacing-5);
+}
+.page-section-muted {
+  /* full-bleed tinted band, content stays at page width */
+  background: var(--color-background-muted);
+  box-shadow: 0 0 0 100vmax var(--color-background-muted);
+  clip-path: inset(0 -100vmax);
+}
+.section-head {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+.narrow,
+.prose {
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Header */
+.header-logo {
+  display: block;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: calc(var(--size-element-lg) * 1.1);
+}
+@media (max-width: 30rem) {
+  /* Small phones: the bottom action bar already offers Call. */
+  .header-call { display: none; }
+}
+
+/* ---------- Hero */
+.hero-title span span {
+  color: var(--color-text-accent);
+}
+/* Tamil words are long: a smaller title on phones avoids breaking inside a word. */
+@media (max-width: 40rem) {
+  html:lang(ta) .hero-title {
+    font-size: var(--text-heading-1-size);
+    line-height: var(--text-heading-1-leading);
+  }
+}
+.hero-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero-media {
+  inline-size: min(100%, 17rem);
+  border-radius: var(--radius-page);
+  overflow: hidden;
+  background: var(--color-background-card);
+  box-shadow: var(--shadow-high);
+}
+.hero-media video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Icons in a tinted tile */
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-element-lg);
+  block-size: var(--size-element-lg);
+  border-radius: var(--radius-element);
+  background: var(--color-accent-muted);
+}
+
+/* ---------- Brands */
+.brand-tile {
+  block-size: 100%;
+}
+.brand-badge {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: calc(var(--size-element-lg) * 1.5);
+  color: var(--color-text-primary);
+}
+.brand-mark {
+  block-size: calc(var(--size-element-lg) * 1.1);
+  inline-size: auto;
+  max-inline-size: 100%;
+  fill: currentColor;
+}
+.brand-mark-word {
+  inline-size: 100%;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: 30px; /* SVG user units inside a 200x48 viewBox, not CSS pixels */
+}
+
+/* ---------- Photos, map, Instagram */
+.photo,
+.map-frame {
+  border-radius: var(--radius-container);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* The photos carry a camera stamp along the bottom edge; keep the top. */
+  object-position: top;
+}
+.map-frame iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--spacing-4);
+  align-items: start;
+}
+.insta-grid .instagram-media {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0 !important;
+  inline-size: 100% !important;
+  margin: 0 !important;
+  padding: var(--spacing-4);
+  min-block-size: 12rem;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-container) !important;
+  background: var(--color-background-card) !important;
+}
+
+.insta-grid .instagram-media a {
+  color: var(--color-text-accent);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+/* ---------- Story stats */
+.stat {
+  min-inline-size: 0;
+  padding-inline: var(--spacing-1);
+  overflow-wrap: anywhere;
+  padding-block: var(--spacing-4);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- FAQ */
+.faq-answer {
+  padding-block-end: var(--spacing-3);
+}
+
+/* ---------- Footer */
+.site-footer {
+  border-block-start: 1px solid var(--color-border);
+}
+.footer-logo {
+  inline-size: 12rem;
+  block-size: auto;
+}
+.footer-heading {
+  font-size: var(--text-heading-5-size);
+  line-height: var(--text-heading-5-leading);
+}
+
+/* ---------- Mobile action bar (Call / WhatsApp / Directions) */
+.mobile-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  padding: var(--spacing-2) var(--spacing-3);
+  padding-block-end: calc(var(--spacing-2) + env(safe-area-inset-bottom));
+  background: var(--color-background-surface);
+  border-block-start: 1px solid var(--color-border);
+  box-shadow: var(--shadow-high);
+}
+.mobile-bar a,
+.wrap-button a {
+  block-size: auto;
+  min-block-size: var(--size-element-lg);
+  padding-block: var(--spacing-1-5);
+  padding-inline: var(--spacing-2);
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 47.99rem) {
+  body {
+    padding-block-end: calc(var(--size-element-lg) + var(--spacing-8) + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 48rem) {
+  .mobile-bar { display: none; }
+}
+
+/* ---------- 404 */
+.notfound {
+  min-block-size: 100dvh;
+  padding: var(--spacing-10) var(--spacing-5);
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}
+.notfound > * {
+  max-inline-size: 36rem;
+}

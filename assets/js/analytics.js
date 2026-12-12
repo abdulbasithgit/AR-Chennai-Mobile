@@ -40,7 +40,7 @@
   function linkLocation(a) {
     if (a.dataset.trackLocation) return a.dataset.trackLocation;
     if (a.closest(".fab-stack")) return "floating_button";
-    if (a.closest(".mobile-cta-bar")) return "mobile_bar";
+    if (a.closest(".mobile-cta-bar, .mobile-bar")) return "mobile_bar";
     if (a.closest(".prices")) return "price_board";
     if (a.closest(".hero")) return "hero";
     if (a.closest(".services")) return "services";
@@ -49,6 +49,9 @@
     if (a.closest(".contact")) return "contact_section";
     if (a.closest(".faq")) return "faq";
     if (a.closest("footer")) return "footer";
+    // New (Astryx) page: sections carry ids such as "visit" or "brands".
+    const section = a.closest("section[id]");
+    if (section) return section.id === "visit" ? "store_locator" : section.id;
     return "other";
   }
 

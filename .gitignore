@@ -1,0 +1,7 @@
+# Dependencies and build output (dist/ is built by npm run build / GitHub Actions)
+node_modules/
+dist/
+
+# OS files and logs
+.DS_Store
+*.log
