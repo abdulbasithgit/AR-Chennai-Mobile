@@ -902,7 +902,43 @@ function MobileActionBar() {
   );
 }
 
+// Scroll reveal: blocks marked .reveal rise in as they come on screen, and the
+// items of a grid follow one after another. Works in every browser with
+// IntersectionObserver. Nothing is hidden until this runs, so the prerendered
+// page, search engines and visitors without JavaScript see everything, and
+// visitors who ask for reduced motion get no movement at all.
+const CASCADE = '.brand-wall, .services-grid, .principles, .mosaic, .contact-grid';
+function useScrollReveal() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const blocks = [...document.querySelectorAll('.reveal')];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      },
+      {rootMargin: '0px 0px -10% 0px', threshold: 0.08},
+    );
+    for (const block of blocks) {
+      if (block.matches(CASCADE)) {
+        [...block.children].forEach((child, i) => child.style.setProperty('--reveal-i', String(Math.min(i, 12))));
+      }
+      // Already on screen when the page opens: leave it in place.
+      const box = block.getBoundingClientRect();
+      if (box.top < window.innerHeight && box.bottom > 0) block.classList.add('is-visible');
+      else observer.observe(block);
+    }
+    document.documentElement.classList.add('motion-ready');
+    return () => observer.disconnect();
+  }, []);
+}
+
 export default function App() {
+  useScrollReveal();
   return (
     <AppShell height="auto" variant="surface" topNav={<Header />}>
       <VStack gap={0} className="page">

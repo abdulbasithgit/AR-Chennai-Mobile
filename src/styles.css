@@ -602,33 +602,53 @@ html:lang(ta) .hero-content > .hero-title { max-inline-size: 46rem; }
   .mobile-bar { display: none; }
 }
 
-/* ---------- Motion: purposeful and subtle, off for reduced motion.
-   Content is fully visible without it (no JavaScript, older browsers). */
+/* ---------- Motion: clear but calm, and off for reduced motion.
+   Nothing is hidden until JavaScript adds .motion-ready (see useScrollReveal
+   in App.jsx), so the page is complete without it. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ar-rise {
-    from { opacity: 0; transform: translateY(1rem); }
+    from { opacity: 0; transform: translateY(var(--spacing-8)); }
     to { opacity: 1; transform: none; }
   }
   @keyframes ar-settle {
-    from { transform: scale(1.06); }
+    from { transform: scale(1.12); }
     to { transform: scale(1); }
   }
-  /* Hero: photo settles, copy rises in sequence. */
-  .hero-media img { animation: ar-settle 1.6s var(--ease-standard) both; }
-  .hero-content > * { animation: ar-rise var(--duration-slow) var(--ease-entrance) both; }
-  .hero-content > :nth-child(2) { animation-delay: 80ms; }
-  .hero-content > :nth-child(3) { animation-delay: 160ms; }
-  .hero-content > :nth-child(4) { animation-delay: 240ms; }
-  .hero-content > :nth-child(5) { animation-delay: 320ms; }
+  /* Hero: the photo slowly settles while the copy rises in sequence. */
+  .hero-media img { animation: ar-settle calc(var(--duration-slow) * 3) var(--ease-standard) both; }
+  .hero-content > * { animation: ar-rise var(--duration-slow-max) var(--ease-entrance) both; }
+  .hero-content > :nth-child(2) { animation-delay: calc(var(--duration-fast) * 1); }
+  .hero-content > :nth-child(3) { animation-delay: calc(var(--duration-fast) * 2); }
+  .hero-content > :nth-child(4) { animation-delay: calc(var(--duration-fast) * 3); }
+  .hero-content > :nth-child(5) { animation-delay: calc(var(--duration-fast) * 4); }
 
-  /* Sections: blocks rise as they scroll into view (browsers with
-     scroll-driven animations; others simply show the content). */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: ar-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
+  /* Sections: each block rises in as it scrolls into view. */
+  .motion-ready .reveal {
+    opacity: 0;
+    transform: translateY(var(--spacing-10));
+    transition:
+      opacity var(--duration-slow-max) var(--ease-entrance),
+      transform var(--duration-slow-max) var(--ease-entrance);
+  }
+  .motion-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Grids (brands, services, photos, principles, contact): the grid stays
+     put and its items follow one after another. */
+  .motion-ready :is(.brand-wall, .services-grid, .principles, .mosaic, .contact-grid).reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .motion-ready :is(.brand-wall, .services-grid, .principles, .mosaic, .contact-grid).reveal > * {
+    opacity: 0;
+    transform: translateY(var(--spacing-8)) scale(0.96);
+    transition:
+      opacity var(--duration-slow) var(--ease-entrance),
+      transform var(--duration-slow) var(--ease-entrance);
+    transition-delay: calc(var(--reveal-i, 0) * var(--duration-fast) / 2);
+  }
+  .motion-ready :is(.brand-wall, .services-grid, .principles, .mosaic, .contact-grid).reveal.is-visible > * {
+    opacity: 1;
+    transform: none;
   }
 }
 
