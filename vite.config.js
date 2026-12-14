@@ -20,10 +20,20 @@ const devAssets = {
   },
 };
 
+// `npm run dev` only: the page's entry script is "../src/main.jsx" (outside
+// site/, the dev root). The build resolves it; the dev server cannot, so the
+// browser asked for /src/main.jsx and got a 404. Point it at the real file.
+const devEntry = {
+  name: 'ar-dev-entry',
+  apply: 'serve',
+  transformIndexHtml: (html) =>
+    html.replace('src="../src/main.jsx"', `src="/@fs/${resolve(projectRoot, 'src/main.jsx').replace(/^\//, '')}"`),
+};
+
 export default defineConfig({
   root: resolve(projectRoot, 'site'),
   publicDir: false,
-  plugins: [react(), devAssets],
+  plugins: [react(), devAssets, devEntry],
   server: {fs: {allow: [projectRoot]}},
   build: {
     outDir: resolve(projectRoot, 'dist'),
