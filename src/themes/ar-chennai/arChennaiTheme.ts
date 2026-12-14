@@ -6,7 +6,8 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-// One value for both slots of each [light, dark] tuple.
+// One value for both slots of each [light, dark] tuple (colours only;
+// sizes, weights and line heights take a single value).
 const both = (v: string): [string, string] => [v, v];
 
 export const colorModes = ['dark'];
@@ -40,5 +41,16 @@ export const arChennaiTheme = defineTheme({
     '--color-border': both('#ffffff1f'),
     '--color-border-emphasized': both('#3b4b6c'),
     '--color-border-control': both('#7d8aa3'),
+    // V2 "Showroom Gold" type scale: bold, tight display type that scales
+    // from phone to desktop. Section titles use display-3.
+    '--text-display-1-size': 'clamp(2.375rem, 1.6rem + 3.6vw, 4.5rem)',
+    '--text-display-1-leading': '1.06',
+    '--text-display-1-weight': '700',
+    '--text-display-2-size': 'clamp(2rem, 1.5rem + 2.4vw, 3.25rem)',
+    '--text-display-2-leading': '1.1',
+    '--text-display-2-weight': '700',
+    '--text-display-3-size': 'clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem)',
+    '--text-display-3-leading': '1.15',
+    '--text-display-3-weight': '700',
   },
 });

@@ -4,7 +4,7 @@
 //   3. prerender: the page's HTML is written into dist/index.html, so search
 //      engines and visitors without JavaScript get the full content
 //   4. 404.html, prerendered the same way (no JavaScript)
-//   5. copy the files the site needs: robots.txt, sitemap.xml, CNAME, images, video
+//   5. copy the files the site needs: robots.txt, CNAME, site/sitemap.xml, images, video
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -53,7 +53,11 @@ const notFound = `<!DOCTYPE html>
 await writeFile(join(dist, '404.html'), notFound);
 
 // 5. Static files (only what the page uses)
-for (const f of ['robots.txt', 'sitemap.xml', 'CNAME']) await cp(join(root, f), join(dist, f));
+for (const f of ['robots.txt', 'CNAME']) await cp(join(root, f), join(dist, f));
+// The new site's sitemap lives beside its page in site/: its image entries
+// name the cropped showroom photos. The root sitemap.xml belongs to the live
+// site and is left as it is.
+await cp(join(root, 'site/sitemap.xml'), join(dist, 'sitemap.xml'));
 await mkdir(join(dist, 'assets/images'), {recursive: true});
 await mkdir(join(dist, 'assets/js'), {recursive: true});
 const images = [
@@ -63,9 +67,14 @@ const images = [
   'og-share.jpg',
   'hero-video-poster.jpg',
   'Sample4.MP4',
-  'store-slide-1.jpg',
-  'store-slide-2.jpg',
-  'store-slide-3.jpg',
+  // Showroom photos, cropped above the camera's location stamp and saved
+  // without metadata (the original store-slide-*.jpg files show coordinates).
+  'showroom-smartphones.jpg',
+  'showroom-smartphones-960.jpg',
+  'showroom-feature-phones.jpg',
+  'showroom-feature-phones-960.jpg',
+  'showroom-awards.jpg',
+  'showroom-awards-640.jpg',
 ];
 for (const f of images) await cp(join(root, 'assets/images', f), join(dist, 'assets/images', f));
 for (const f of ['config.js', 'analytics.js']) await cp(join(root, 'assets/js', f), join(dist, 'assets/js', f));

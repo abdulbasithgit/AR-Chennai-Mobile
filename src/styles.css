@@ -1,6 +1,7 @@
-/* Page-level styles the Astryx components don't cover: content width,
-   media (images, video, map), brand marks and the mobile action bar.
-   Colours, spacing and radii come from the theme tokens only. */
+/* V2 "Showroom Gold" art direction: the parts Astryx components don't cover
+   (full-bleed hero and bands, photo mosaic, map with a floating card, scroll
+   rows, motion). Colours, spacing, radii, shadows and motion timings come from
+   the ar-chennai theme tokens; type sizes come from the theme's type scale. */
 
 html {
   scroll-behavior: smooth;
@@ -15,43 +16,72 @@ html {
   font-family: 'Noto Sans Tamil', 'Tamil Sangam MN', var(--font-family-body);
 }
 
-/* ---------- Page width + section rhythm */
-.page > *,
-.hero {
+/* ---------- Page column, bands and rhythm */
+.wrap {
   inline-size: 100%;
   max-inline-size: 76rem;
   margin-inline: auto;
-}
-.page-section,
-.hero,
-.site-footer {
-  padding-block: var(--spacing-12);
   padding-inline: var(--spacing-5);
 }
-.page-section-muted {
-  /* full-bleed tinted band, content stays at page width */
-  background: var(--color-background-muted);
-  box-shadow: 0 0 0 100vmax var(--color-background-muted);
-  clip-path: inset(0 -100vmax);
+.band {
+  position: relative;
+  padding-block: clamp(var(--spacing-10), 7vw, calc(var(--spacing-12) * 2));
 }
-.section-head {
-  max-inline-size: 44rem;
-  margin-inline: auto;
+.band-muted { background: var(--color-background-muted); }
+.band-raised { background: var(--color-background-surface); }
+.band-ink {
+  background: linear-gradient(180deg, var(--color-background-muted), var(--color-background-body));
 }
-.narrow,
-.prose {
-  inline-size: 100%;
-  max-inline-size: 48rem;
-  margin-inline: auto;
+.band-glow {
+  background:
+    radial-gradient(60rem 28rem at 85% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%),
+    var(--color-background-surface);
 }
+
+/* Editorial heading: gold rule before the eyebrow, left aligned. */
 .eyebrow {
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.eyebrow::before {
+  content: '';
+  flex: none;
+  inline-size: var(--spacing-8);
+  block-size: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+.measure { max-inline-size: 40rem; }
+.head { min-inline-size: 0; overflow-wrap: break-word; }
+.head-row > .head { flex: 1 1 26rem; }
+.head-action { max-inline-size: 100%; }
 .plain-list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Two-column editorial split: heading column + content column. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-8);
+}
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--spacing-12);
+    align-items: start;
+  }
+  .split > :first-child {
+    position: sticky;
+    top: calc(var(--size-element-lg) + var(--spacing-10));
+  }
+  .split-wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------- Header */
@@ -66,33 +96,118 @@ html {
   .header-call { display: none; }
 }
 
-/* ---------- Hero */
-.hero-title span span {
-  color: var(--color-text-accent);
+/* ---------- Hero: full-bleed showroom photo, copy on the left */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: clamp(34rem, 80svh, 52rem);
+  justify-content: flex-end;
+  padding-block: var(--spacing-12) var(--spacing-10);
 }
-/* Tamil words are long: a smaller title on phones avoids breaking inside a word. */
-@media (max-width: 40rem) {
-  html:lang(ta) .hero-title {
-    font-size: var(--text-heading-1-size);
-    line-height: var(--text-heading-1-leading);
+.hero-media,
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -2;
+}
+.hero-media img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.hero::before {
+  /* Phones: dark from the bottom up, so the text sits on solid navy. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    var(--color-background-body) 0%,
+    var(--color-background-body) 45%,
+    color-mix(in srgb, var(--color-background-body) 88%, transparent) 70%,
+    color-mix(in srgb, var(--color-background-body) 72%, transparent) 100%
+  );
+}
+@media (min-width: 48rem) {
+  .hero {
+    justify-content: center;
+    min-block-size: clamp(34rem, 78svh, 46rem);
   }
+  .hero-media img { object-position: 50% 0%; }
+  .hero::before {
+    /* Wider screens: dark on the left behind the copy, photo on the right. */
+    background:
+      linear-gradient(90deg,
+        var(--color-background-body) 0%,
+        color-mix(in srgb, var(--color-background-body) 94%, transparent) 50%,
+        color-mix(in srgb, var(--color-background-body) 45%, transparent) 75%,
+        color-mix(in srgb, var(--color-background-body) 15%, transparent) 100%),
+      linear-gradient(0deg, var(--color-background-body) 0%, transparent 25%);
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  /* Tablets: the 40rem copy column covers most of the width, so keep the
+     dark zone wide and let the photo show only at the right edge. */
+  .hero::before {
+    background:
+      linear-gradient(90deg,
+        var(--color-background-body) 0%,
+        color-mix(in srgb, var(--color-background-body) 94%, transparent) 72%,
+        color-mix(in srgb, var(--color-background-body) 40%, transparent) 100%),
+      linear-gradient(0deg, var(--color-background-body) 0%, transparent 25%);
+  }
+}
+.hero-content > * { max-inline-size: 40rem; }
+.hero-pill {
+  align-self: flex-start;
+  padding: var(--spacing-1-5) var(--spacing-3);
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--color-background-body) 92%, var(--color-accent));
+  color: var(--color-text-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero-title span span { color: var(--color-text-accent); }
+/* Tamil pill: no tracking. On the narrowest phones the phrase cannot fit one
+   line, so it becomes a rounded label rather than a two-line lozenge. */
+html:lang(ta) .hero-pill { letter-spacing: 0; }
+@media (max-width: 22.5rem) {
+  html:lang(ta) .hero-pill { border-radius: var(--radius-container); }
 }
 .hero-facts {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.hero-media {
-  inline-size: min(100%, 17rem);
-  border-radius: var(--radius-page);
-  overflow: hidden;
-  background: var(--color-background-card);
-  box-shadow: var(--shadow-high);
+.hero-fact {
+  padding: var(--spacing-1-5) var(--spacing-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-background-surface) 70%, transparent);
+  backdrop-filter: blur(8px);
 }
-.hero-media video {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
+/* Tamil words are long: Tamil headlines use the next display size down
+   (and smaller still on phones) so no word breaks in the middle. */
+html:lang(ta) .hero-title {
+  font-size: var(--text-display-2-size);
+  line-height: 1.2;
+}
+html:lang(ta) .hero-content > .hero-title { max-inline-size: 46rem; }
+@media (max-width: 40rem) {
+  html:lang(ta) .hero-title {
+    font-size: var(--text-display-3-size);
+    line-height: var(--text-display-3-leading);
+  }
+}
+@media (max-width: 22.5rem) {
+  html:lang(ta) .hero-title {
+    font-size: var(--text-heading-1-size);
+    line-height: var(--text-heading-1-leading);
+  }
 }
 
 /* ---------- Icons in a tinted tile */
@@ -106,19 +221,34 @@ html {
   background: var(--color-accent-muted);
 }
 
-/* ---------- Brands */
-.brand-tile {
+/* ---------- Interactive cards: lift + gold edge on hover */
+.brand-tile,
+.service-card {
   block-size: 100%;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-medium) var(--ease-standard);
 }
+@media (hover: hover) {
+  .brand-tile:hover,
+  .service-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    box-shadow: var(--shadow-med);
+  }
+}
+
+/* ---------- Brand wall */
 .brand-badge {
   display: grid;
   place-items: center;
   inline-size: 100%;
-  block-size: calc(var(--size-element-lg) * 1.5);
+  block-size: var(--size-element-lg);
   color: var(--color-text-primary);
 }
 .brand-mark {
-  block-size: calc(var(--size-element-lg) * 1.1);
+  block-size: var(--size-element-md);
   inline-size: auto;
   max-inline-size: 100%;
   fill: currentColor;
@@ -129,70 +259,305 @@ html {
   font-weight: var(--font-weight-bold);
   font-size: 30px; /* SVG user units inside a 200x48 viewBox, not CSS pixels */
 }
-
-/* ---------- Photos, map, Instagram */
-.photo,
-.map-frame {
-  border-radius: var(--radius-container);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
+.brand-tile > * { block-size: 100%; justify-content: center; }
+@media (max-width: 47.99rem) {
+  /* Phones, 4 across: wordmark brands show their name as the wordmark,
+     logo brands keep logo + name. No word is ever broken. */
+  .brand-tile-word .brand-badge { display: none; }
+  .brand-tile-word .brand-name {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+  }
+  .brand-name { font-size: var(--font-size-sm); }
+  /* 13 brands + "Other": the last tile takes two columns, so the long
+     (Tamil) label fits and the wall ends on a full row. */
+  .brand-tile-other { grid-column: span 2; }
 }
-.photo img {
+/* Descriptions stay in the HTML (and in each tile's label); shown on wide screens. */
+.brand-desc { display: none; }
+@media (min-width: 64rem) {
+  .brand-desc { display: block; }
+}
+
+/* ---------- Services */
+@media (max-width: 29.99rem) {
+  /* Tamil on narrow phones: long words like ஸ்மார்ட்போன்கள் don't fit a
+     half-width card, so the services stack instead of breaking words.
+     English keeps the 2 x 2 grid. */
+  html:lang(ta) .services-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 47.99rem) {
+  /* Phones, 2 x 2: Tamil words are long, so titles step down one size. */
+  .service-card { padding: var(--spacing-3); }
+  html:lang(ta) :is(.service-card, .why-item) h3 {
+    font-size: var(--text-heading-4-size);
+    line-height: var(--text-heading-4-leading);
+  }
+}
+
+/* ---------- Showroom mosaic */
+.mosaic {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-3);
+  margin: 0;
+  list-style: none;
+  /* Phones: a horizontal row that snaps photo by photo. */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(var(--spacing-5) * -1);
+  padding: 0 var(--spacing-5);
+  scroll-padding-inline: var(--spacing-5);
+}
+.mosaic::-webkit-scrollbar { display: none; }
+.mosaic-tile {
+  flex: none;
+  block-size: 15rem;
+  scroll-snap-align: start;
+}
+@media (max-width: 63.99rem) {
+  /* Leave the next photo peeking in so the row reads as scrollable. */
+  .mosaic-smartphones,
+  .mosaic-feature { aspect-ratio: auto !important; inline-size: min(78vw, 26rem); }
+}
+.mosaic-smartphones,
+.mosaic-feature { aspect-ratio: 1600 / 840; }
+.mosaic-video { aspect-ratio: 478 / 850; }
+.mosaic-awards { aspect-ratio: 1200 / 965; }
+.mosaic figure {
+  position: relative;
+  margin: 0;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  border: 1px solid var(--color-border);
+  background: var(--color-background-card);
+}
+.mosaic img,
+.mosaic video {
+  display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  /* The photos carry a camera stamp along the bottom edge; keep the top. */
-  object-position: top;
+  transition: transform var(--duration-slow) var(--ease-standard);
 }
-.map-frame iframe {
+.mosaic figcaption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--spacing-6) var(--spacing-3) var(--spacing-2);
+  color: var(--color-text-primary);
+  /* Near-solid behind the caption text; the fade lives in the top padding. */
+  background: linear-gradient(0deg,
+    color-mix(in srgb, var(--color-background-body) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-background-body) 88%, transparent) calc(100% - var(--spacing-6)),
+    transparent 100%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .mosaic figure:hover img { transform: scale(1.03); }
+}
+@media (min-width: 64rem) {
+  .mosaic {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    block-size: clamp(28rem, 38vw, 36rem);
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .mosaic-tile { block-size: auto; aspect-ratio: auto; }
+  .mosaic-smartphones,
+  .mosaic-video { grid-row: 1 / 3; }
+}
+
+/* ---------- Why */
+
+
+/* ---------- Visit: map with a floating card */
+.visit {
+  position: relative;
+  background: var(--color-background-muted);
+}
+.visit-map {
+  aspect-ratio: 16 / 10;
+  order: 2;
+}
+.visit-map iframe {
   inline-size: 100%;
   block-size: 100%;
   border: 0;
+  /* Tone the map down to sit in the dark page. */
+  filter: grayscale(0.35) contrast(1.05);
 }
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--spacing-4);
-  align-items: start;
+.visit-inner {
+  order: 1;
+  padding-block: var(--spacing-10) var(--spacing-6);
 }
-.insta-grid .instagram-media {
-  display: grid;
-  place-items: center;
-  min-inline-size: 0 !important;
-  inline-size: 100% !important;
-  margin: 0 !important;
-  padding: var(--spacing-4);
-  min-block-size: 12rem;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-container) !important;
-  background: var(--color-background-card) !important;
+@media (min-width: 64rem) {
+  .visit { min-block-size: 40rem; }
+  .visit-map {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .visit-inner {
+    position: relative;
+    pointer-events: none;
+    padding-block: var(--spacing-12);
+  }
+  .visit-card {
+    pointer-events: auto;
+    max-inline-size: 30rem;
+    background: color-mix(in srgb, var(--color-background-card) 94%, transparent);
+    backdrop-filter: blur(12px);
+  }
 }
 
-.insta-grid .instagram-media a {
+/* ---------- Story */
+.lede {
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+@media (max-width: 47.99rem) {
+  .lede { font-size: var(--text-body-size); }
+}
+.contact-item > * { min-inline-size: 0; }
+@media (max-width: 47.99rem) {
+  /* Two items per row on phones: headings one size down so words fit. */
+  .contact-item h3 {
+    font-size: var(--text-heading-4-size);
+    line-height: var(--text-heading-4-leading);
+  }
+}
+@media (max-width: 22.5rem) {
+  .service-card h3 {
+    font-size: var(--text-heading-4-size);
+    line-height: var(--text-heading-4-leading);
+  }
+}
+.contact-item-wide { grid-column: 1 / -1; }
+
+/* ---------- Vision */
+.vision-intro { max-inline-size: 52rem; }
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-6);
+}
+.principle {
+  padding-block-start: var(--spacing-4);
+  border-block-start: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.principle-num { font-variant-numeric: tabular-nums; }
+@media (max-width: 47.99rem) {
+  /* Phones: number beside the text instead of above it. */
+  .principle {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--spacing-4);
+    padding-block-start: var(--spacing-3);
+  }
+  .principle-num {
+    flex: none;
+    font-size: var(--text-heading-2-size);
+    line-height: 1;
+  }
+  .principles { gap: var(--spacing-4); }
+  .vision-statement {
+    font-size: var(--text-display-3-size);
+    line-height: var(--text-display-3-leading);
+  }
+  html:lang(ta) .vision-statement {
+    font-size: var(--text-heading-1-size);
+    line-height: var(--text-heading-1-leading);
+  }
+}
+@media (max-width: 22.5rem) {
+  html:lang(ta) .vision-statement {
+    font-size: var(--text-heading-2-size);
+    line-height: var(--text-heading-2-leading);
+  }
+}
+
+/* ---------- Instagram: compact reel row with reserved space */
+.reels {
+  display: flex;
+  gap: var(--spacing-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(var(--spacing-5) * -1);
+  padding-inline: var(--spacing-5);
+  scroll-padding-inline: var(--spacing-5);
+  align-items: start;
+}
+.reels::-webkit-scrollbar { display: none; }
+.reels > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+.reels .instagram-media,
+.reels iframe {
+  /* Reserve each reel's space up front so the page doesn't jump when
+     Instagram's script swaps the placeholder for the reel. */
+  inline-size: 17rem !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 17rem !important;
+  min-block-size: 34rem !important;
+  margin: 0 !important;
+  border-radius: var(--radius-container) !important;
+}
+.reels .instagram-media {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-background-card) !important;
+}
+.reels .instagram-media a {
   color: var(--color-text-accent);
   font-weight: var(--font-weight-semibold);
   text-align: center;
 }
-
-/* ---------- Story stats */
-.stat {
-  min-inline-size: 0;
-  padding-inline: var(--spacing-1);
-  overflow-wrap: anywhere;
-  padding-block: var(--spacing-4);
-  border-radius: var(--radius-container);
-  background: var(--color-background-card);
-  border: 1px solid var(--color-border);
+@media (min-width: 64rem) {
+  .reels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .reels .instagram-media,
+  .reels iframe {
+    inline-size: 100% !important;
+    max-inline-size: none !important;
+  }
 }
 
 /* ---------- FAQ */
-.faq-answer {
-  padding-block-end: var(--spacing-3);
-}
+.faq-answer { padding-block-end: var(--spacing-3); }
 
 /* ---------- Footer */
 .site-footer {
+  padding-block: var(--spacing-12) var(--spacing-8);
+  background: var(--color-background-muted);
   border-block-start: 1px solid var(--color-border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8) var(--spacing-5);
+}
+.footer-brand,
+.footer-visit { grid-column: 1 / -1; }
+@media (min-width: 64rem) {
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.3fr; }
+  .footer-brand,
+  .footer-visit { grid-column: auto; }
 }
 .footer-logo {
   inline-size: 12rem;
@@ -203,18 +568,7 @@ html {
   line-height: var(--text-heading-5-leading);
 }
 
-/* ---------- Mobile action bar (Call / WhatsApp / Directions) */
-.mobile-bar {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 20;
-  padding: var(--spacing-2) var(--spacing-3);
-  padding-block-end: calc(var(--spacing-2) + env(safe-area-inset-bottom));
-  background: var(--color-background-surface);
-  border-block-start: 1px solid var(--color-border);
-  box-shadow: var(--shadow-high);
-}
+/* ---------- Buttons whose label may wrap (long Tamil text) */
 .mobile-bar a,
 .wrap-button a {
   block-size: auto;
@@ -224,13 +578,58 @@ html {
   white-space: normal;
   text-align: center;
 }
+
+/* ---------- Mobile action bar (Call / WhatsApp / Directions) */
+.mobile-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  padding: var(--spacing-2) var(--spacing-3);
+  padding-block-end: calc(var(--spacing-2) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-background-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-block-start: 1px solid var(--color-border);
+  box-shadow: var(--shadow-high);
+}
 @media (max-width: 47.99rem) {
-  body {
-    padding-block-end: calc(var(--size-element-lg) + var(--spacing-8) + env(safe-area-inset-bottom));
+  /* Room for the action bar, inside the themed footer (not on <body>). */
+  .site-footer {
+    padding-block-end: calc(var(--spacing-8) + var(--size-element-lg) + var(--spacing-8) + env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 48rem) {
   .mobile-bar { display: none; }
+}
+
+/* ---------- Motion: purposeful and subtle, off for reduced motion.
+   Content is fully visible without it (no JavaScript, older browsers). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ar-rise {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ar-settle {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  /* Hero: photo settles, copy rises in sequence. */
+  .hero-media img { animation: ar-settle 1.6s var(--ease-standard) both; }
+  .hero-content > * { animation: ar-rise var(--duration-slow) var(--ease-entrance) both; }
+  .hero-content > :nth-child(2) { animation-delay: 80ms; }
+  .hero-content > :nth-child(3) { animation-delay: 160ms; }
+  .hero-content > :nth-child(4) { animation-delay: 240ms; }
+  .hero-content > :nth-child(5) { animation-delay: 320ms; }
+
+  /* Sections: blocks rise as they scroll into view (browsers with
+     scroll-driven animations; others simply show the content). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: ar-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 /* ---------- 404 */
@@ -240,6 +639,4 @@ html {
   background: var(--color-background-body);
   color: var(--color-text-primary);
 }
-.notfound > * {
-  max-inline-size: 36rem;
-}
+.notfound > * { max-inline-size: 36rem; }

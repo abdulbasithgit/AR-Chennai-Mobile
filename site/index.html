@@ -66,10 +66,13 @@
       onload="this.media='all'"
     />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" /></noscript>
-    <link rel="preload" as="image" href="/assets/images/hero-video-poster.jpg" fetchpriority="high" />
+    <!-- Hero photo: the portrait shot on phones, the smartphone wall from 48rem up -->
+    <link rel="preload" as="image" href="/assets/images/hero-video-poster.jpg" media="(max-width: 47.99rem)" fetchpriority="high" />
+    <link rel="preload" as="image" imagesrcset="/assets/images/showroom-smartphones-960.jpg 960w, /assets/images/showroom-smartphones.jpg 1600w" imagesizes="100vw" media="(min-width: 48rem)" fetchpriority="high" />
 
     <!-- ================= STRUCTURED DATA (JSON-LD) =================
-         Unchanged from the previous site. The questions and answers in the
+         As on the previous site, except "image", which now names the cropped
+         showroom photos (no location stamp). The questions and answers in the
          FAQPage block must match the FAQ section in src/App.jsx.
          TODO (owner): confirm "streetAddress" (add the door number if you have
          one). Map coordinates are not added on purpose; see SEO-CHECKLIST.md. -->
@@ -85,8 +88,8 @@
         "logo": "https://archennaimobiles.in/assets/images/logo-ar-chennai-mobiles.png",
         "image": [
           "https://archennaimobiles.in/assets/images/og-share.jpg",
-          "https://archennaimobiles.in/assets/images/store-slide-1.jpg",
-          "https://archennaimobiles.in/assets/images/store-slide-2.jpg"
+          "https://archennaimobiles.in/assets/images/showroom-smartphones.jpg",
+          "https://archennaimobiles.in/assets/images/showroom-feature-phones.jpg"
         ],
         "telephone": "+91 97916 77623",
         "email": "archennaimobiles@gmail.com",
